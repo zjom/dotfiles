@@ -66,6 +66,11 @@ in
             ];
           };
 
+          # Cloudflare WARP (1.1.1.1). After the first switch, register the
+          # device one time with `warp-cli registration new`, then connect with
+          # `warp-cli connect`.
+          services.cloudflare-warp.enable = true;
+
           # SSH is available only through the tailnet. The port stays closed on
           # all other interfaces.
           services.openssh = {
