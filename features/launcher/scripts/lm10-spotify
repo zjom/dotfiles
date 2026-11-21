@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Spotify picker. The script controls spotify_player, and spotify_player
-# controls spotifyd. The picker opens with the playback controls. The binds
+# controls the Spotify app. The picker opens with the playback controls. The binds
 # replace the list with playlists, albums, artists, devices or a search for the
 # query. Like lm10-sesh, the script makes its own lists
 # (`lm10-spotify --list WHAT`), so the reload binds can also run the script. The
