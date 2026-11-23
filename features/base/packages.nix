@@ -12,7 +12,9 @@ let
         bottom
         cargo
         claude-code
+        dnsutils
         jq
+        lsof
         nixd
         nixfmt
         nodejs_26
