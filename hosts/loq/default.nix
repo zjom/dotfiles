@@ -37,6 +37,7 @@ in
           environment.systemPackages = with pkgs; [
             anki
             aseprite
+            libreoffice
             obs-studio
             zen-draw
           ];
