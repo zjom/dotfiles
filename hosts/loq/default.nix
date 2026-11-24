@@ -66,6 +66,12 @@ in
               "--accept-routes"
             ];
           };
+          # Tailscale sends traffic for peers outside the LAN through the WARP
+          # tunnel (MTU 1300). A full 1280-byte Tailscale packet plus the
+          # WireGuard overhead does not fit, and WireGuard hides the
+          # "packet too big" errors, so large packets are dropped silently.
+          # For example, SSH stops at the key exchange.
+          systemd.services.tailscaled.environment.TS_DEBUG_MTU = "1200";
 
           # Cloudflare WARP (1.1.1.1). After the first switch, register the
           # device one time with `warp-cli registration new`, then connect with
