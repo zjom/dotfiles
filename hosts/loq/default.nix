@@ -78,6 +78,28 @@ in
           # `warp-cli connect`.
           services.cloudflare-warp.enable = true;
 
+          # WARP replaces /etc/resolv.conf with its own stub resolver, which
+          # bypasses MagicDNS. This sends tailnet names to WARP's fallback
+          # resolver, which is 100.100.100.100 when Tailscale wrote
+          # resolv.conf first. Check with `warp-cli dns default-fallbacks`.
+          # The daemon stores the setting, and adding it again is a no-op.
+          systemd.services.cloudflare-warp-tailnet-dns = {
+            description = "Route tailnet DNS through Tailscale MagicDNS in WARP";
+            after = [ "cloudflare-warp.service" ];
+            requires = [ "cloudflare-warp.service" ];
+            wantedBy = [ "multi-user.target" ];
+            path = [ config.services.cloudflare-warp.package ];
+            serviceConfig.Type = "oneshot";
+            # warp-cli fails until the daemon socket is ready.
+            script = ''
+              for _ in $(seq 30); do
+                warp-cli --accept-tos dns fallback add tail905ad6.ts.net && exit 0
+                sleep 1
+              done
+              exit 1
+            '';
+          };
+
           # SSH is available only through the tailnet. The port stays closed on
           # all other interfaces.
           services.openssh = {
