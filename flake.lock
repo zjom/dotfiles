@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795643892,
+        "narHash": "sha256-Gou4Ly4BUY50v6CMj5JlwwjXGco0+pcwzOfi5+HVO1I=",
+        "owner": "zjom",
+        "repo": "claude-desktop-nixos",
+        "rev": "76b5f905c9e86da15a8ab2c8c3e7602efd88436e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zjom",
+        "repo": "claude-desktop-nixos",
+        "type": "github"
+      }
+    },
     "doen": {
       "inputs": {
         "nixpkgs": [
@@ -231,6 +251,7 @@
     },
     "root": {
       "inputs": {
+        "claude-desktop": "claude-desktop",
         "doen": "doen",
         "eep": "eep",
         "flake-parts": "flake-parts",

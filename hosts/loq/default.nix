@@ -19,6 +19,7 @@ in
       nixos.nvidia-prime
       nixos.mx-master-3
       nodes.env
+      inputs.claude-desktop.nixosModules.default
 
       # `nixos-generate-config` generates this file on the machine. See
       # README.md.
@@ -41,6 +42,12 @@ in
             obs-studio
             zen-draw
           ];
+
+          # Cowork runs tasks in a local KVM virtual machine.
+          programs.claude-desktop = {
+            enable = true;
+            cowork.enable = true;
+          };
 
           boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
