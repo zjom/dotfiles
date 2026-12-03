@@ -1,0 +1,4 @@
+# Focuses the window of an app that is open, instead of a new instance.
+window_integration = true
+# Lists the actions of the desktop files, f.e. "New Private Window".
+show_actions = true

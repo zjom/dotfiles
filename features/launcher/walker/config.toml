@@ -2,6 +2,12 @@
 # (resources/config.toml in the walker source).
 theme = "dotfiles"
 
+# Opens walker when an empty workspace gets the focus, and at login. Needs
+# the walker service (../default.nix).
+[niri]
+launch_on_empty_workspace = true
+launch_on_startup = true
+
 [providers]
 # Like the old app launcher, the main list also contains the scripts menu.
 default = ["desktopapplications", "calc", "websearch", "menus:scripts"]

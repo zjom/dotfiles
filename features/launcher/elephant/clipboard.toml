@@ -1,0 +1,3 @@
+# Makes the text in copied images searchable (tesseract, English).
+ocr = true
+pinned_on_top = true

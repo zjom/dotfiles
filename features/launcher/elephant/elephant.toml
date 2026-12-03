@@ -1,0 +1,2 @@
+# The package managers of other distributions. On NixOS they find nothing.
+ignored_providers = ["archlinuxpkgs", "dnfpackages", "aptpackages"]

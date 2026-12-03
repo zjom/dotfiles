@@ -40,7 +40,7 @@ in
 
       wrappers.waybar.settings = {
         network.on-click = "kitty nmtui";
-        bluetooth.on-click = "kitty bluetui";
+        bluetooth.on-click = "walker -m bluetooth";
         mpris.on-click-right = "walker -m menus:spotify";
       };
     };

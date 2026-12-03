@@ -31,8 +31,8 @@
         ]) config.settings.searchIgnores;
       };
       configDir = pkgs.runCommandLocal "elephant-config" { } ''
-        mkdir $out
-        cp -r ${./elephant}/menus $out/menus
+        cp -r ${./elephant} $out
+        chmod u+w $out
         cp ${files} $out/files.toml
       '';
     in
@@ -42,8 +42,12 @@
         # elephant reads the provider configs and the menus only from this
         # directory.
         flags."--config" = "${configDir}";
-        # The spotify menu reads JSON with jq.
-        runtimePkgs = [ pkgs.jq ];
+        runtimePkgs = [
+          # The spotify menu reads JSON with jq.
+          pkgs.jq
+          # The OCR of the clipboard history (./elephant/clipboard.toml).
+          (pkgs.tesseract.override { enableLanguages = [ "eng" ]; })
+        ];
       };
     }
   );

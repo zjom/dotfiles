@@ -5,6 +5,16 @@ name_pretty = "Spotify"
 icon = "spotify-client"
 action = "%VALUE%"
 fixed_order = true
+# After play/pause, the now playing entry reads the playback again.
+async_actions = ["play_pause"]
+
+# The track that plays now. elephant replaces the text with the output of
+# async. If nothing plays, jq -e fails and elephant removes the entry. The
+# entry has its own action, because elephant sets the value to the text.
+[[entries]]
+text = "Now playing"
+async = '''spotify_player get key playback | jq -er 'select(.item) | "\(if .is_playing then "▶" else "⏸" end)  \(.item.name)  · \([.item.artists[].name] | join(", "))"' '''
+actions = { play_pause = "spotify_player playback play-pause" }
 
 [[entries]]
 text = "⏯  Play / pause"
