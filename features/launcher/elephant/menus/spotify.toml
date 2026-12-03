@@ -1,0 +1,67 @@
+# Spotify controls. spotify_player controls the Spotify app. The last entries
+# open the devices menu and the search menu.
+name = "spotify"
+name_pretty = "Spotify"
+icon = "spotify"
+action = "%VALUE%"
+fixed_order = true
+
+[[entries]]
+text = "⏯  Play / pause"
+value = "spotify_player playback play-pause"
+
+[[entries]]
+text = "⏭  Next"
+value = "spotify_player playback next"
+
+[[entries]]
+text = "⏮  Previous"
+value = "spotify_player playback previous"
+
+[[entries]]
+text = "🔀  Toggle shuffle"
+value = "spotify_player playback shuffle"
+
+[[entries]]
+text = "🔁  Cycle repeat"
+value = "spotify_player playback repeat"
+
+[[entries]]
+text = "🔊  Volume +10"
+value = "spotify_player playback volume --offset -- 10"
+
+[[entries]]
+text = "🔉  Volume -10"
+value = "spotify_player playback volume --offset -- -10"
+
+[[entries]]
+text = "♥  Like current track"
+value = "spotify_player like"
+
+[[entries]]
+text = "💔  Unlike current track"
+value = "spotify_player like --unlike"
+
+[[entries]]
+text = "📻  Radio from current track"
+value = "spotify_player playback start radio --id \"$(spotify_player get key playback | jq -r .item.id)\" track"
+
+[[entries]]
+text = "💚  Play liked songs"
+value = "spotify_player playback start liked"
+
+[[entries]]
+text = "💚  Shuffle liked songs"
+value = "spotify_player playback start liked --random"
+
+[[entries]]
+text = "🔄  Restart client"
+value = "systemctl --user restart spotify-player"
+
+[[entries]]
+text = "🔈  Devices"
+submenu = "spotify-devices"
+
+[[entries]]
+text = "🔎  Search"
+submenu = "spotify-search"

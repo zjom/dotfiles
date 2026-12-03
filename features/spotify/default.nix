@@ -44,7 +44,7 @@ in
     }:
     {
       # spotify-player without its TUI. Thus, `spotify_player playback ...` and
-      # the lm10-spotify picker use the client that runs, and each command does
+      # the walker spotify menu use the client that runs, and each command does
       # not start its own client. -d forks and detaches, so the service uses
       # Type=forking.
       systemd.user.services.spotify-player = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {

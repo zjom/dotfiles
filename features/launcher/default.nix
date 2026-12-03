@@ -1,23 +1,15 @@
-# The lm10 pickers in ./scripts. lm10-apps lists the scripts in its own
-# directory, so the scripts are linked next to lm10.
+# The launcher: walker with the elephant backend (./walker.nix). The menus in
+# ./elephant/menus start the programs of the imported nodes.
 { config, ... }:
 {
   nodes.launcher =
-    { lib, pkgs, ... }:
-    let
-      scripts = pkgs.runCommandLocal "lm10-scripts" { } ''
-        mkdir -p $out/bin
-        cp ${./scripts}/* $out/bin/
-        chmod +x $out/bin/*
-      '';
-    in
+    { pkgs, ... }:
     {
       imports = with config.nodes; [
-        lm10
-        fish
+        walker
+        elephant
         kitty
         tmux
-        fd
         spotify-player
       ];
 
@@ -26,27 +18,45 @@
         pkgs.zoxide
       ];
 
-      entry = "lm10-apps";
+      entry = "walker";
+    };
 
-      wrappers.lm10 =
-        { config, ... }:
-        {
-          buildCommand.launcherScripts = {
-            after = [
-              "makeWrapper"
-              "symlinkScript"
-            ];
-            data = ''
-              for script in ${scripts}/bin/*; do
-                ln -s "$script" ${placeholder config.outputName}/bin/
-              done
-            '';
-          };
-          runtimePkgs = with pkgs; [
-            cliphist
-            jq
-            wl-clipboard
-          ];
+  # walker talks to elephant over a socket, so elephant always runs. walker
+  # also runs as a service, so the window opens without a start-up delay.
+  flake.modules.homeManager.desktop =
+    { osConfig, lib, ... }:
+    let
+      unit = description: {
+        Description = description;
+        After = [ "graphical-session.target" ];
+        PartOf = [ "graphical-session.target" ];
+        ConditionEnvironment = "WAYLAND_DISPLAY";
+      };
+    in
+    {
+      systemd.user.services.elephant = {
+        Unit = unit "elephant, the walker backend";
+        Install.WantedBy = [ "graphical-session.target" ];
+        Service = {
+          ExecStart = lib.getExe osConfig.wrappers.elephant.wrapper;
+          Restart = "on-failure";
+          RestartSec = 1;
         };
+      };
+
+      systemd.user.services.walker = {
+        Unit = unit "walker launcher" // {
+          After = [
+            "graphical-session.target"
+            "elephant.service"
+          ];
+          Requires = [ "elephant.service" ];
+        };
+        Install.WantedBy = [ "graphical-session.target" ];
+        Service = {
+          ExecStart = "${lib.getExe osConfig.wrappers.walker.wrapper} --gapplication-service";
+          Restart = "on-failure";
+        };
+      };
     };
 }

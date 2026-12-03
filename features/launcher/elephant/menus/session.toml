@@ -1,0 +1,34 @@
+# Lock, log out, suspend and the other session actions.
+name = "session"
+name_pretty = "Session"
+icon = "system-shutdown"
+action = "%VALUE%"
+fixed_order = true
+
+[[entries]]
+text = "Lock"
+value = "loginctl lock-session"
+
+[[entries]]
+text = "Log out"
+value = "loginctl terminate-session \"$XDG_SESSION_ID\""
+
+[[entries]]
+text = "Suspend"
+value = "systemctl suspend"
+
+[[entries]]
+text = "Hibernate"
+value = "systemctl hibernate"
+
+[[entries]]
+text = "Reboot"
+value = "systemctl reboot"
+
+[[entries]]
+text = "Reboot into firmware setup"
+value = "systemctl reboot --firmware-setup"
+
+[[entries]]
+text = "Power off"
+value = "systemctl poweroff"

@@ -1,0 +1,29 @@
+# walker merges this file with its default config
+# (resources/config.toml in the walker source).
+theme = "dotfiles"
+
+[providers]
+# Like the old app launcher, the main list also contains the scripts menu.
+default = ["desktopapplications", "calc", "websearch", "menus:scripts"]
+empty = ["desktopapplications", "menus:scripts"]
+
+[keybinds]
+next = ["Down", "ctrl n"]
+previous = ["Up", "ctrl p"]
+
+# Provider binds win over the binds above, so the pin binds move off ctrl n
+# and ctrl p. Each entry replaces the default action with the same name.
+[providers.actions]
+desktopapplications = [
+  { action = "pin", bind = "alt p", after = "AsyncReload" },
+  { action = "unpin", bind = "alt p", after = "AsyncReload" },
+  { action = "pinup", bind = "alt n", after = "AsyncReload" },
+]
+clipboard = [
+  { action = "pin", bind = "alt p", after = "AsyncClearReload" },
+  { action = "unpin", bind = "alt p", after = "AsyncClearReload" },
+]
+"menus:sesh" = [
+  { action = "connect", default = true, bind = "Return" },
+  { action = "kill", bind = "ctrl d", after = "AsyncReload" },
+]

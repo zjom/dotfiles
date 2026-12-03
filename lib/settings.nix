@@ -33,6 +33,8 @@
           ".venv"
           "venv"
           ".DS_Store"
+          "__pycache__"
+          "target"
         ];
       };
 

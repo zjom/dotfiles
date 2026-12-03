@@ -35,11 +35,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lm10 = {
-      url = "github:zjom/lm10";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     zen-draw = {
       url = "github:zjom/zen-draw";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -1,0 +1,14 @@
+name = "scripts"
+name_pretty = "Scripts"
+icon = "applications-utilities"
+action = "%VALUE%"
+
+[[entries]]
+text = "Colour picker"
+keywords = ["color", "hex"]
+value = "niri msg pick-color | awk '/Hex/{print $2}' | wl-copy"
+
+[[entries]]
+text = "Windows 11"
+keywords = ["vm", "quickemu"]
+value = "quickemu --vm ~/vms/windows-11.conf"

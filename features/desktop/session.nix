@@ -127,9 +127,6 @@
         default-sort-in-reverse-order = true;
       };
 
-      # The clipboard history for lm10-clipboard.
-      services.cliphist.enable = true;
-
       services.polkit-gnome.enable = true;
 
       # Mount each USB drive when it is plugged in. udiskie sends a notification
