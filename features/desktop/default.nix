@@ -30,7 +30,7 @@ in
               Mod+Return hotkey-overlay-title="Terminal" { spawn "kitty" "--single-instance"; }
               Mod+E hotkey-overlay-title="File manager" { spawn-sh "xdg-open \"$HOME\""; }
               Mod+Space hotkey-overlay-title="Launcher" { spawn "walker"; }
-              Mod+F1 hotkey-overlay-title="Scripts" { spawn "walker" "-m" "menus:scripts"; }
+              Mod+F1 hotkey-overlay-title="Files" { spawn "walker" "-m" "files"; }
               Mod+F2 hotkey-overlay-title="Spotify" { spawn "walker" "-m" "menus:spotify"; }
               Mod+F3 hotkey-overlay-title="Clipboard history" { spawn "walker" "-m" "clipboard"; }
               Mod+F4 hotkey-overlay-title="Session ctl" { spawn "walker" "-m" "menus:session"; }

@@ -2,7 +2,7 @@
 -- (walker/config.toml binds the keys).
 Name = "sesh"
 NamePretty = "Sesh"
-Icon = "utilities-terminal"
+Icon = "utilities-terminal-symbolic"
 -- Keeps the order of sesh: tmux sessions first.
 FixedOrder = true
 -- shortcut: a name with a single quote breaks the quoting; sesh names are

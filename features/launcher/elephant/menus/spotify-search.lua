@@ -3,7 +3,7 @@
 -- all four kinds.
 Name = "spotify-search"
 NamePretty = "Spotify search"
-Icon = "system-search"
+Icon = "system-search-symbolic"
 Parent = "spotify"
 Action = "%VALUE%"
 

@@ -2,7 +2,7 @@
 # open the devices menu and the search menu.
 name = "spotify"
 name_pretty = "Spotify"
-icon = "spotify"
+icon = "spotify-client"
 action = "%VALUE%"
 fixed_order = true
 

@@ -1,6 +1,6 @@
 name = "scripts"
 name_pretty = "Scripts"
-icon = "applications-utilities"
+icon = "applications-utilities-symbolic"
 action = "%VALUE%"
 
 [[entries]]

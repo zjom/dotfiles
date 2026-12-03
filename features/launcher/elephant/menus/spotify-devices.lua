@@ -1,7 +1,7 @@
 -- The Spotify Connect devices. Return moves the playback to the device.
 Name = "spotify-devices"
 NamePretty = "Spotify devices"
-Icon = "audio-speakers"
+Icon = "audio-speakers-symbolic"
 Parent = "spotify"
 Action = "spotify_player connect --id %VALUE%"
 

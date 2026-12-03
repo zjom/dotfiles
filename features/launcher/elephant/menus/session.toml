@@ -1,7 +1,7 @@
 # Lock, log out, suspend and the other session actions.
 name = "session"
 name_pretty = "Session"
-icon = "system-shutdown"
+icon = "system-shutdown-symbolic"
 action = "%VALUE%"
 fixed_order = true
 

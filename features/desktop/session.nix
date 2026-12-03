@@ -110,6 +110,12 @@
       gtk = {
         enable = true;
         gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+        # Adwaita has the generic icons only as -symbolic, so the walker menus
+        # use those names (features/launcher/elephant/menus).
+        iconTheme = {
+          package = pkgs.adwaita-icon-theme;
+          name = "Adwaita";
+        };
         # Nautilus shows the XDG directories in its sidebar only when they are
         # in this bookmarks file. GNOME writes the file with xdg-user-dirs-gtk.
         gtk3.bookmarks = map (dir: "file://${config.home.homeDirectory}/${dir}") [
@@ -120,7 +126,11 @@
           "iCloud"
         ];
       };
-      dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+      # GTK 4 reads these keys through the portal, before settings.ini.
+      dconf.settings."org/gnome/desktop/interface" = {
+        color-scheme = "prefer-dark";
+        icon-theme = "Adwaita";
+      };
       # Sort Nautilus folders by modification time, newest first.
       dconf.settings."org/gnome/nautilus/preferences" = {
         default-sort-order = "mtime";
