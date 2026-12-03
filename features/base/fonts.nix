@@ -7,6 +7,8 @@ let
         fira-code
         hack-font
         jetbrains-mono
+        hanken-grotesk
+        aileron
         nerd-fonts.meslo-lg
         nerd-fonts.symbols-only
         noto-fonts
