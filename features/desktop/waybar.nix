@@ -120,6 +120,86 @@
           xdg-open "https://www.tradingview.com/chart/?symbol=$symbol"
         '';
       };
+
+      # `waybar-awake status` prints the state of sleep prevention as waybar
+      # JSON. `waybar-awake toggle` changes the state.
+      #
+      # Sleep prevention is a transient user service that holds logind
+      # inhibitor locks. While the service runs, the machine does not suspend,
+      # also not when the lid closes. The service conflicts with swayidle, so
+      # the screen does not lock and does not go dark. An idle inhibitor of
+      # the Wayland protocol is not sufficient: niri ignores an inhibitor
+      # without a visible surface, and swayidle does not read the logind
+      # locks. The service stops at the end of the session.
+      waybar-awake = pkgs.writeShellApplication {
+        name = "waybar-awake";
+        runtimeInputs = with pkgs; [
+          coreutils
+          systemd
+        ];
+        text = ''
+          unit=waybar-awake.service
+          case ''${1:-status} in
+            toggle)
+              if systemctl --user --quiet is-active "$unit"; then
+                systemctl --user stop "$unit"
+                # A host without swayidle has no such unit.
+                systemctl --user start swayidle.service || true
+              else
+                systemd-run --user --quiet --collect --unit="$unit" \
+                  --description='Sleep prevention' \
+                  -p Conflicts=swayidle.service -p PartOf=graphical-session.target \
+                  systemd-inhibit --what=idle:sleep:handle-lid-switch --who=waybar \
+                  --why='Sleep prevention is on' sleep infinity
+              fi
+              ;;
+            status)
+              if systemctl --user --quiet is-active "$unit"; then
+                echo '{"text":"awake","class":"on","tooltip":"Sleep prevention is on. The machine does not lock and does not suspend."}'
+              else
+                echo '{"text":"awake off","class":"off","tooltip":"Sleep prevention is off."}'
+              fi
+              ;;
+          esac
+        '';
+      };
+
+      # `waybar-warp status` prints the state of the Cloudflare WARP
+      # connection as waybar JSON. `waybar-warp toggle` connects or
+      # disconnects. warp-cli comes from the host, because WARP is a system
+      # daemon that only some hosts run. Without warp-cli, the text is empty
+      # and waybar hides the module.
+      waybar-warp = pkgs.writeShellApplication {
+        name = "waybar-warp";
+        runtimeInputs = with pkgs; [
+          coreutils
+          jq
+        ];
+        text = ''
+          if ! command -v warp-cli >/dev/null; then
+            echo '{"text":""}'
+            exit
+          fi
+          state=$(warp-cli --accept-tos -j status | jq -er .status) || state=Unavailable
+          case ''${1:-status} in
+            toggle)
+              case $state in
+                Connected | Connecting) warp-cli --accept-tos disconnect >/dev/null ;;
+                *) warp-cli --accept-tos connect >/dev/null ;;
+              esac
+              ;;
+            status)
+              case $state in
+                Connected) text=warp class=on ;;
+                Connecting) text='warp ...' class=off ;;
+                *) text='warp off' class=off ;;
+              esac
+              jq -cn --arg text "$text" --arg class "$class" --arg tooltip "WARP: $state" \
+                '{$text, $class, $tooltip}'
+              ;;
+          esac
+        '';
+      };
     in
     {
       wrappers.waybar = {
@@ -130,9 +210,11 @@
           modules-left = [ "niri/workspaces" ];
           modules-center = [ "clock" ];
           modules-right = [
+            "tray"
+            "custom/awake"
+            "custom/warp"
             "custom/tickers"
             "mpris"
-            "tray"
             "network"
             "bluetooth"
             "pulseaudio"
@@ -199,6 +281,19 @@
             return-type = "json";
             on-click = lib.getExe waybar-tickers-open;
           };
+          # waybar runs exec again after each click.
+          "custom/warp" = {
+            exec = "${lib.getExe waybar-warp} status";
+            return-type = "json";
+            interval = 5;
+            on-click = "${lib.getExe waybar-warp} toggle";
+          };
+          "custom/awake" = {
+            exec = "${lib.getExe waybar-awake} status";
+            return-type = "json";
+            interval = 5;
+            on-click = "${lib.getExe waybar-awake} toggle";
+          };
           tray.spacing = 8;
         };
 
@@ -241,7 +336,7 @@
             tooltip label {
               color: #${fg};
             }
-            #clock, #custom-tickers, #mpris, #tray, #network, #bluetooth, #pulseaudio, #battery {
+            #clock, #custom-tickers, #mpris, #tray, #network, #custom-warp, #bluetooth, #pulseaudio, #battery, #custom-awake {
               padding: 0 10px;
             }
             #network.disconnected, #bluetooth.off, #bluetooth.disabled, #pulseaudio.muted {
@@ -258,6 +353,12 @@
             }
             #custom-tickers.stale {
               color: #${comment};
+            }
+            #custom-warp.off, #custom-awake.off {
+              color: #${comment};
+            }
+            #custom-awake.on {
+              color: #${warning};
             }
             #battery.charging {
               color: #${plus};
