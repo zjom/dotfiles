@@ -1,0 +1,3 @@
+# Adwaita has no applications-internet, the default icon. The engines (only
+# the default Google) use this icon.
+icon = "web-browser-symbolic"
