@@ -1,4 +1,5 @@
-# JetBrains Mono is the monospace font of all programs.
+# JetBrains Mono is the monospace font of all programs. TeX Gyre Heros is the
+# sans-serif font on NixOS. Noto Sans has the glyphs that Heros does not have.
 let
   fonts =
     { pkgs, ... }:
@@ -9,6 +10,7 @@ let
         jetbrains-mono
         hanken-grotesk
         aileron
+        tex-gyre.heros
         nerd-fonts.meslo-lg
         nerd-fonts.symbols-only
         noto-fonts
@@ -24,7 +26,10 @@ in
     # macOS has no fontconfig.
     fonts.fontconfig.defaultFonts = {
       monospace = [ "JetBrains Mono" ];
-      sansSerif = [ "Noto Sans" ];
+      sansSerif = [
+        "TeX Gyre Heros"
+        "Noto Sans"
+      ];
       serif = [ "Noto Serif" ];
       emoji = [ "Noto Color Emoji" ];
     };
