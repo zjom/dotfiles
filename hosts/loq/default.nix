@@ -16,6 +16,7 @@ in
       nixos.audio
       nixos.printing
       nixos.chrome
+      nixos.libreoffice
       nixos.nvidia-prime
       nixos.mx-master-3
       nodes.env
@@ -38,7 +39,6 @@ in
           environment.systemPackages = with pkgs; [
             anki
             aseprite
-            libreoffice
             obs-studio
             zen-draw
           ];
