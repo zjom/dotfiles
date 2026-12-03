@@ -73,8 +73,12 @@ in
               "full"
               "--vfs-cache-max-size"
               "10G"
+              # A stat that misses the cache needs the network, and while the
+              # network is down it blocks the caller, which then blocks suspend.
+              # Drive polls for changes every minute, so it can keep listings
+              # long. iCloud cannot poll, so its listings must expire.
               "--dir-cache-time"
-              "5m"
+              (if remote == "gdrive" then "1000h" else "5m")
             ];
             ExecStop = "/run/wrappers/bin/fusermount3 -uz ${path}";
             Restart = "on-failure";
