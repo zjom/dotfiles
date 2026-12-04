@@ -1,7 +1,9 @@
 name = "scripts"
 name_pretty = "Scripts"
 icon = "applications-utilities-symbolic"
-action = "%VALUE%"
+# Without %VALUE% elephant pipes the value to stdin, so sh runs it unquoted.
+# The scope keeps the program (the VM) alive when elephant restarts.
+action = "systemd-run --user --scope --quiet sh"
 
 [[entries]]
 text = "Colour picker"

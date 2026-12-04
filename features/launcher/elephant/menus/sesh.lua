@@ -8,7 +8,8 @@ FixedOrder = true
 -- shortcut: a name with a single quote breaks the quoting; sesh names are
 -- paths and tmux session names, which rarely contain one.
 Actions = {
-    connect = "kitty --single-instance -- sesh connect '%VALUE%'",
+    -- The scope keeps a kitty started here alive when elephant restarts.
+    connect = "systemd-run --user --scope --quiet kitty --single-instance -- sesh connect '%VALUE%'",
     kill = "tmux kill-session -t '%VALUE%'",
 }
 

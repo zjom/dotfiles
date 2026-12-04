@@ -50,7 +50,10 @@
             "graphical-session.target"
             "elephant.service"
           ];
-          Requires = [ "elephant.service" ];
+          # Not Requires: a switch restarts elephant, Requires stops walker with
+          # it and nothing starts walker again, so every menu then cold-starts
+          # GTK (~1s). walker reconnects to a restarted elephant by itself.
+          Wants = [ "elephant.service" ];
         };
         Install.WantedBy = [ "graphical-session.target" ];
         Service = {
