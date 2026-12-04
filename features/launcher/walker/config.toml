@@ -2,10 +2,9 @@
 # (resources/config.toml in the walker source).
 theme = "dotfiles"
 
-# Opens walker when an empty workspace gets the focus, and at login. Needs
-# the walker service (../default.nix).
+# Opens walker at login. Needs the walker service (../default.nix).
 [niri]
-launch_on_empty_workspace = true
+launch_on_empty_workspace = false
 launch_on_startup = true
 
 [providers]
