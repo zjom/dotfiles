@@ -1,6 +1,8 @@
-# The official Spotify app plays the audio. spotify-player controls the app
-# through Spotify Connect. On the NixOS desktop, Nix installs the app. On the
-# MacBook, Homebrew installs it (hosts/macbook.nix).
+# On the NixOS desktop, the spotify-player daemon plays the audio. Thus, music
+# continues when the Spotify app closes (the Linux app has no tray). The app is
+# only a remote there. On the MacBook and on WSL, spotify-player controls the
+# Spotify app through Spotify Connect. On the MacBook, Homebrew installs the
+# app (hosts/macbook.nix).
 #
 # spotify-player signs in when it starts for the first time.
 { config, ... }:
@@ -12,11 +14,15 @@ let
   # spotify-player connects to that device. If no device has that name,
   # spotify-player uses the first available device.
   player =
-    { config, ... }:
+    { config, lib, ... }:
     {
       imports = [ nodes.spotify-player ];
-      wrappers.spotify-player.settings.default_device = config.my.hostName;
+      wrappers.spotify-player.settings.default_device = lib.mkDefault config.my.hostName;
     };
+
+  # The streaming device must not use the host name, because the Spotify app
+  # already uses it.
+  streamingDevice = "spotify-player";
 in
 {
   flake.modules.nixos.base = player;
@@ -26,6 +32,12 @@ in
     { pkgs, ... }:
     {
       environment.systemPackages = [ pkgs.spotify ];
+
+      wrappers.spotify-player.settings = {
+        enable_streaming = "Always";
+        device.name = streamingDevice;
+        default_device = streamingDevice;
+      };
 
       # 57621/tcp syncs local files with other devices. 5353/udp (mDNS) finds
       # Spotify Connect and Google Cast devices on the LAN.

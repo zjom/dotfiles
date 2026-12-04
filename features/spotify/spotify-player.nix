@@ -1,4 +1,5 @@
-# Each host sets `default_device` to its Spotify app device (default.nix).
+# default.nix sets `default_device`, and on the NixOS desktop it turns on
+# streaming.
 { leaf, ... }:
 let
   # nix-wrapper-modules has no module for spotify-player.
@@ -44,9 +45,9 @@ in
           wrappers.spotify-player = {
             settings = {
               client_id = "6698cb5b027840b9a170b92747ed8903";
-              # The Spotify app plays the audio. spotify-player connects to the
-              # app by name.
-              enable_streaming = "Never";
+              # By default, the Spotify app plays the audio. spotify-player
+              # connects to the app by name.
+              enable_streaming = lib.mkDefault "Never";
               playback_window_position = "Top";
               # By default, spotify-player reads playlists through the shared ncspot
               # client. The quota of that client is almost always used up. Thus,

@@ -1,4 +1,4 @@
-# Spotify controls. spotify_player controls the Spotify app. The last entries
+# Spotify controls through spotify_player. The last entries
 # open the devices menu and the search menu.
 name = "spotify"
 name_pretty = "Spotify"
