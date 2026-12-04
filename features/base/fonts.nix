@@ -1,5 +1,6 @@
 # JetBrains Mono is the monospace font of all programs. TeX Gyre Heros is the
-# sans-serif font on NixOS. Noto Sans has the glyphs that Heros does not have.
+# sans-serif font and TeX Gyre Pagella the serif font on NixOS. Noto Sans and
+# Noto Serif have the glyphs that Heros and Pagella do not have.
 let
   fonts =
     { pkgs, ... }:
@@ -11,6 +12,7 @@ let
         hanken-grotesk
         aileron
         tex-gyre.heros
+        tex-gyre.pagella
         nerd-fonts.meslo-lg
         nerd-fonts.symbols-only
         noto-fonts
@@ -30,7 +32,10 @@ in
         "TeX Gyre Heros"
         "Noto Sans"
       ];
-      serif = [ "Noto Serif" ];
+      serif = [
+        "TeX Gyre Pagella"
+        "Noto Serif"
+      ];
       emoji = [ "Noto Color Emoji" ];
     };
   };
