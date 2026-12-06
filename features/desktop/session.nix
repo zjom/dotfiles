@@ -6,6 +6,14 @@
     {
       environment.systemPackages = with pkgs; [
         brightnessctl
+        # notify-send, for the brightness and volume popups of the niri binds.
+        libnotify
+        # volume-popup <wpctl target> <title> shows the level of the target in
+        # mako, as the brightness binds of niri.kdl do.
+        (writeShellScriptBin "volume-popup" ''
+          set -- "$2" $(wpctl get-volume "$1" | awk '{ v = int($2 * 100 + 0.5); if ($3) print 0, "Muted"; else print v, v "%" }')
+          exec notify-send -a "$1" -t 1500 -h "string:x-canonical-private-synchronous:$1" -h "int:value:$2" "$3"
+        '')
         # programs.niri registers nautilus only as a D-Bus service (for the file
         # chooser portal). Install it, for the desktop entry and the PATH.
         nautilus

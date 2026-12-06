@@ -86,17 +86,19 @@ binds {
     Mod+B hotkey-overlay-title="Firefox" { spawn "firefox"; }
     Super+Alt+L hotkey-overlay-title="Lock" { spawn "loginctl" "lock-session"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0; volume-popup @DEFAULT_AUDIO_SINK@ Volume"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-; volume-popup @DEFAULT_AUDIO_SINK@ Volume"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; volume-popup @DEFAULT_AUDIO_SINK@ Volume"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle; volume-popup @DEFAULT_AUDIO_SOURCE@ Microphone"; }
 
     XF86AudioPlay allow-when-locked=true { spawn "playerctl" "play-pause"; }
     XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
 
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+    // mako draws the int:value hint as a progress bar. The synchronous hint
+    // makes each key press replace the popup of the previous one.
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "v=$(brightnessctl --class=backlight -m set +10% | cut -d, -f4 | tr -d %); notify-send -a Brightness -t 1500 -h string:x-canonical-private-synchronous:brightness -h int:value:$v $v%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "v=$(brightnessctl --class=backlight -m set 10%- | cut -d, -f4 | tr -d %); notify-send -a Brightness -t 1500 -h string:x-canonical-private-synchronous:brightness -h int:value:$v $v%"; }
 
     Mod+Shift+Q repeat=false { close-window; }
     Mod+O repeat=false { toggle-overview; }
