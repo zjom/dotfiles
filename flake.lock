@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795643892,
-        "narHash": "sha256-Gou4Ly4BUY50v6CMj5JlwwjXGco0+pcwzOfi5+HVO1I=",
+        "lastModified": 1796773903,
+        "narHash": "sha256-PSHHuIL6PSUsGsLMcsQ792eaQ5RYsIayvBiSB+ODqlc=",
         "owner": "zjom",
         "repo": "claude-desktop-nixos",
-        "rev": "76b5f905c9e86da15a8ab2c8c3e7602efd88436e",
+        "rev": "de1ff6d363653633b15b8f4382a08b3bb4f7e8bc",
         "type": "github"
       },
       "original": {
