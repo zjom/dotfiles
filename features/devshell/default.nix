@@ -7,7 +7,7 @@ let
 in
 {
   nodes.devshell =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
       imports = with nodes; [
         fish
@@ -22,10 +22,6 @@ in
       wrappers.git.settings.core.excludesFile = "${pkgs.writeText "gitignore" ".direnv/\n"}";
 
       wrappers.fish = {
-        # `direnv hook` writes the path of the unwrapped binary into the hook.
-        # Thus, the hook gets the configuration of the wrapper from this variable.
-        env.DIRENV_CONFIG = dirOf config.wrappers.direnv.constructFiles.direnvrc.outPath;
-
         configFile.content = ''
           if status is-interactive
               if not functions -q __direnv_export_eval

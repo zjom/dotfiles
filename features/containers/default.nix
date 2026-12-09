@@ -7,7 +7,7 @@
       virtualisation.containers = {
         enable = true;
         # Short names like `hello-world` resolve on Docker Hub, as in Docker.
-        registries.search = [ "docker.io" ];
+        registries.settings.unqualified-search-registries = [ "docker.io" ];
       };
       virtualisation.podman = {
         enable = true;
