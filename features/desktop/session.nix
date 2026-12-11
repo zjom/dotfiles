@@ -130,7 +130,6 @@
           "Downloads"
           "Pictures"
           "GoogleDrive"
-          "iCloud"
         ];
       };
       # GTK 4 reads these keys through the portal, before settings.ini.
