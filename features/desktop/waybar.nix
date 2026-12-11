@@ -14,11 +14,13 @@
       # the exchange.
       tickers = [
         "OANDA:XAUUSD"
+        "FX_IDC:USDAUD"
         "ASX:GOLD"
-        "TVC:US10Y"
         "OANDA:XAGUSD"
         "CRYPTO:BTCUSD"
+        "CRYPTO:ETHUSD"
         "AMEX:SPY"
+        "TVC:US10Y"
       ];
 
       # Fetches all tickers every 5 minutes and prints one ticker per line as
