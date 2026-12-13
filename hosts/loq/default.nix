@@ -15,7 +15,6 @@ in
       nixos.laptop
       nixos.audio
       nixos.printing
-      nixos.chrome
       nixos.libreoffice
       nixos.nvidia-prime
       nixos.mx-master-3
@@ -39,6 +38,7 @@ in
           environment.systemPackages = with pkgs; [
             anki
             aseprite
+            google-chrome
             obs-studio
             zen-draw
           ];
