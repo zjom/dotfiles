@@ -5,7 +5,7 @@ pkgs.mkShell {
 
   packages = with pkgs; [
     opentofu
-    opentofu-ls
+    tofu-ls
     awscli2
   ];
 

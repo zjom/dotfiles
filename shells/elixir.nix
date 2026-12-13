@@ -4,8 +4,8 @@ pkgs.mkShell {
   name = "elixir-dev";
 
   packages = with pkgs; [
-    elixir
-    erlang
+    beamPackages.elixir
+    beamPackages.erlang
     elixir-ls
   ];
 
