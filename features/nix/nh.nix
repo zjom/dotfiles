@@ -1,6 +1,6 @@
 { leaf, ... }:
 {
   nodes.nh = leaf "nh" {
-    wrappers.nh.nom = false;
+    wrappers.nh.rom = false;
   };
 }
