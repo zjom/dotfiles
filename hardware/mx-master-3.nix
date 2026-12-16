@@ -35,30 +35,30 @@
             };
             buttons = [
               {
-                # The gesture button. A press without movement opens the
-                # overview. Movement focuses the next column or workspace.
+                # The gesture button. A press without movement focuses the previous
+                # workspace. Movement focuses the next column or workspace.
                 cid = 195; # 0xc3
                 action = {
                   type = "Gestures";
                   gestures = [
                     (gesture "None" (keys [
-                      "KEY_LEFTALT"
+                      "KEY_LEFTMETA"
                       "KEY_TAB"
                     ]))
                     (gesture "Left" (keys [
-                      "KEY_LEFTALT"
+                      "KEY_LEFTMETA"
                       "KEY_LEFT"
                     ]))
                     (gesture "Right" (keys [
-                      "KEY_LEFTALT"
+                      "KEY_LEFTMETA"
                       "KEY_RIGHT"
                     ]))
                     (gesture "Up" (keys [
-                      "KEY_LEFTALT"
+                      "KEY_LEFTMETA"
                       "KEY_UP"
                     ]))
                     (gesture "Down" (keys [
-                      "KEY_LEFTALT"
+                      "KEY_LEFTMETA"
                       "KEY_DOWN"
                     ]))
                   ];

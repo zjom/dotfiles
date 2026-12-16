@@ -4,13 +4,13 @@
 // Reference:
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 //
-// The bindings are the same as in ../mac-desktop/aerospace.toml. Alt controls the
-// window manager. kitty uses Super (tabs on Super+1-5, splits on Super+hjkl).
+// The bindings are the same as in ../mac-desktop/aerospace.toml, but with Super
+// as the modifier, not Alt. kitty uses Ctrl+Alt (see ../terminal/kitty.nix).
 
 input {
-    // Alt, not Super, the same as under AeroSpace.
-    mod-key "Alt"
-    mod-key-nested "Super"
+    // Super, not Alt, because other programs use Alt for their own shortcuts.
+    mod-key "Super"
+    mod-key-nested "Alt"
 
     keyboard {
         numlock

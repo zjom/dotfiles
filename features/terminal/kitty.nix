@@ -3,7 +3,12 @@
   # kitty resolves `include theme.conf` relative to the generated file. Thus,
   # the include points to a theme in the store, made from the colour settings.
   nodes.kitty = leaf "kitty" (
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       theme = pkgs.writeText "theme.conf" (
         with config.settings.colors;
@@ -44,11 +49,22 @@
           inactive_tab_background  #${bg}
         ''
       );
+
+      # On Linux, niri uses Super. Thus, kitty uses Ctrl+Alt, and Ctrl+Shift as
+      # kitty_mod. The first match wins, so the longer keys come first. The
+      # dashboard moves to D, because Ctrl+Alt+L focuses the right split.
+      linuxKeys =
+        if pkgs.stdenv.hostPlatform.isLinux then
+          builtins.replaceStrings
+            [ "ctrl+super+l " "ctrl+super" "super+shift" "super" ]
+            [ "ctrl+alt+d " "ctrl+alt" "ctrl+shift" "ctrl+alt" ]
+        else
+          lib.id;
     in
     {
       wrappers.kitty.extraConfig =
         builtins.replaceStrings [ "include theme.conf" ] [ "include ${theme}" ]
-          (builtins.readFile ./kitty.conf);
+          (linuxKeys (builtins.readFile ./kitty.conf));
     }
   );
 }
