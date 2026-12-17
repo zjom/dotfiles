@@ -1,10 +1,11 @@
 # dotfiles
 
-One flake configures 3 hosts:
+One flake configures 4 hosts:
 
 | Host      | System                       |
 | --------- | ---------------------------- |
 | `loq`     | NixOS on a Lenovo LOQ laptop |
+| `remote`  | NixOS on a headless server   |
 | `wsl`     | NixOS on WSL                 |
 | `macbook` | nix-darwin on a MacBook      |
 
@@ -62,6 +63,7 @@ Each host has a `rebuild` alias that runs [nh](https://github.com/nix-community/
 
 ```sh
 nh os switch -H loq
+nh os switch -H remote
 nh os switch -H wsl
 nh darwin switch -H macbook
 ```
@@ -82,6 +84,45 @@ nixos-install --flake '/mnt/home/zi/dotfiles#loq'
 ```
 
 Before you run `nixos-install`, set `system.stateVersion` in `hosts/loq/default.nix` to the value in `/mnt/etc/nixos/configuration.nix`. After the first boot, set a password with `passwd zi` and make `zi` the owner of `~/dotfiles`.
+
+## Installing NixOS on remote
+
+`remote` accepts SSH only at `remote.jin.mx`, through a Cloudflare Tunnel behind Cloudflare Access.
+
+The Access application, the tunnel and its DNS record already exist on Cloudflare. The credentials of the tunnel are `REMOTE_TUNNEL_CREDENTIALS` in `secrets/secrets.yaml`.
+
+Turn off Secure Boot in the firmware of the new machine, and start the NixOS installer from a USB drive in UEFI mode. Set a password with `passwd`, and find the address with `ip a`. On a machine that can decrypt the secrets, copy the credentials to the installer, and connect to it:
+
+```sh
+sops -d --extract '["REMOTE_TUNNEL_CREDENTIALS"]' secrets/secrets.yaml | ssh nixos@<address> 'umask 077; cat > remote.json'
+ssh nixos@<address>
+```
+
+Run the remaining commands in the installer. **These commands erase the disk.** Find its name with `lsblk`:
+
+```sh
+sudo -i
+disk=/dev/<disk>
+wipefs -a "$disk"
+sgdisk --zap-all -n1:0:+1G -t1:ef00 -c1:boot -n2:0:0 -c2:nixos "$disk"
+udevadm settle
+mkfs.fat -F32 -n BOOT /dev/disk/by-partlabel/boot
+mkfs.ext4 -L nixos /dev/disk/by-partlabel/nixos
+mount /dev/disk/by-partlabel/nixos /mnt
+mount --mkdir -o umask=0077 /dev/disk/by-partlabel/boot /mnt/boot
+
+nix-shell -p git
+nixos-generate-config --root /mnt
+git clone <this repository> /mnt/home/zi/dotfiles
+cp /mnt/etc/nixos/hardware-configuration.nix /mnt/home/zi/dotfiles/hosts/remote/_hardware-configuration.nix
+install -Dm600 /home/nixos/remote.json /mnt/var/lib/cloudflared/remote.json
+nixos-install --no-root-passwd --flake '/mnt/home/zi/dotfiles#remote'
+nixos-enter --root /mnt -c 'passwd zi && chown -R zi:users /home/zi'
+```
+
+Before you run `nixos-install`, set `system.stateVersion` in `hosts/remote/default.nix` to the value in `/mnt/etc/nixos/configuration.nix`.
+
+After the reboot, log in on the console. If the machine uses Wi-Fi, connect with `nmtui`. Then, on a host of this flake, run `ssh remote.jin.mx`. Commit the new `_hardware-configuration.nix`.
 
 ## Bootstrapping macOS
 
