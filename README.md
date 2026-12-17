@@ -87,7 +87,7 @@ Before you run `nixos-install`, set `system.stateVersion` in `hosts/loq/default.
 
 ## Installing NixOS on remote
 
-`remote` accepts SSH only at `remote.jin.mx`, through a Cloudflare Tunnel behind Cloudflare Access.
+`remote` accepts SSH through the tailnet with Tailscale SSH, which needs no key, and at `remote.jin.mx` through a Cloudflare Tunnel behind Cloudflare Access.
 
 The Access application, the tunnel and its DNS record already exist on Cloudflare. The credentials of the tunnel are `REMOTE_TUNNEL_CREDENTIALS` in `secrets/secrets.yaml`.
 
@@ -123,7 +123,7 @@ nixos-enter --root /mnt -c 'passwd zi && chown -R zi:users /home/zi'
 
 Before you run `nixos-install`, set `system.stateVersion` in `hosts/remote/default.nix` to the value in `/mnt/etc/nixos/configuration.nix`.
 
-After the reboot, log in on the console. If the machine uses Wi-Fi, connect with `nmtui`. Then, on a host of this flake, run `ssh remote.jin.mx`. Commit the new `_hardware-configuration.nix`.
+After the reboot, log in on the console. If the machine uses Wi-Fi, connect with `nmtui`. Then, on a host of this flake, run `ssh remote.jin.mx`. To join the tailnet, run `sudo tailscale up --ssh` there, and disable the key expiry of the machine in the admin console. Commit the new `_hardware-configuration.nix`.
 
 ## Bootstrapping macOS
 

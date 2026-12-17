@@ -1,5 +1,5 @@
-# The headless server. SSH is available only at remote.jin.mx, through a
-# Cloudflare Tunnel behind Cloudflare Access.
+# The headless server. SSH is available only through the tailnet, and at
+# remote.jin.mx through a Cloudflare Tunnel behind Cloudflare Access.
 { config, inputs, ... }:
 
 let
@@ -31,8 +31,21 @@ in
           networking.hostName = "remote";
           networking.networkmanager.enable = true;
 
-          # The port stays closed on all interfaces. The tunnel connects to
-          # localhost.
+          # After the first switch, join the tailnet one time with
+          # `sudo tailscale up --ssh`. Then disable the key expiry of the
+          # machine in the admin console, or it leaves the tailnet when the key
+          # expires.
+          services.tailscale = {
+            enable = true;
+            openFirewall = true;
+            # Tailscale SSH: tailscaled answers port 22 on the tailnet, and the
+            # tailnet identity replaces the SSH key. The access rules are in the
+            # `ssh` section of the tailnet policy.
+            extraSetFlags = [ "--ssh" ];
+          };
+
+          # Only for the tunnel, which connects to localhost. The port stays
+          # closed on all interfaces.
           services.openssh = {
             enable = true;
             openFirewall = false;
@@ -53,8 +66,8 @@ in
               default = "http_status:404";
             };
           };
-          # The tunnel is the only way in. Thus, systemd must not stop the
-          # restarts, for example when DNS is not ready after a power cut.
+          # systemd must not stop the restarts, for example when DNS is not
+          # ready after a power cut.
           systemd.services.cloudflared-tunnel-remote = {
             startLimitIntervalSec = 0;
             serviceConfig.RestartSec = 5;

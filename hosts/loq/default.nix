@@ -100,7 +100,7 @@ in
             # warp-cli fails until the daemon socket is ready.
             script = ''
               for _ in $(seq 30); do
-                warp-cli --accept-tos dns fallback add tail905ad6.ts.net && exit 0
+                warp-cli --accept-tos dns fallback add ts.net && exit 0
                 sleep 1
               done
               exit 1
