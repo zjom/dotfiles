@@ -91,7 +91,7 @@ Before you run `nixos-install`, set `system.stateVersion` in `hosts/loq/default.
 
 The Access application, the tunnel and its DNS record already exist on Cloudflare. The credentials of the tunnel are `REMOTE_TUNNEL_CREDENTIALS` in `secrets/secrets.yaml`.
 
-Turn off Secure Boot in the firmware of the new machine, and start the NixOS installer from a USB drive in UEFI mode. Set a password with `passwd`, and find the address with `ip a`. On a machine that can decrypt the secrets, copy the credentials to the installer, and connect to it:
+In the firmware of the new machine, turn off Secure Boot and set the SATA mode to AHCI. In RAID mode, the installer does not see an NVMe disk. Then start the NixOS installer from a USB drive in UEFI mode. Set a password with `passwd`, and find the address with `ip a`. On a machine that can decrypt the secrets, copy the credentials to the installer, and connect to it:
 
 ```sh
 sops -d --extract '["REMOTE_TUNNEL_CREDENTIALS"]' secrets/secrets.yaml | ssh nixos@<address> 'umask 077; cat > remote.json'
@@ -108,8 +108,9 @@ sgdisk --zap-all -n1:0:+1G -t1:ef00 -c1:boot -n2:0:0 -c2:nixos "$disk"
 udevadm settle
 mkfs.fat -F32 -n BOOT /dev/disk/by-partlabel/boot
 mkfs.ext4 -L nixos /dev/disk/by-partlabel/nixos
-mount /dev/disk/by-partlabel/nixos /mnt
-mount --mkdir -o umask=0077 /dev/disk/by-partlabel/boot /mnt/boot
+udevadm settle
+mount -t ext4 /dev/disk/by-partlabel/nixos /mnt
+mount --mkdir -t vfat -o umask=0077 /dev/disk/by-partlabel/boot /mnt/boot
 
 nix-shell -p git
 nixos-generate-config --root /mnt
