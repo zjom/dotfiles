@@ -60,8 +60,6 @@ in
             serviceConfig.RestartSec = 5;
           };
 
-          i18n.defaultLocale = "en_GB.UTF-8";
-
           users.users.${config.my.username} = {
             isNormalUser = true;
             description = "Zihan Jin";
