@@ -4,6 +4,10 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 vim.g.have_nerd_font = true
 
+-- SSH does not forward COLORTERM, so Neovim does not detect true colour there.
+-- The colour scheme has no 256-colour fallback.
+vim.o.termguicolors = true
+
 -- The checkout that contains the editable source of this configuration. Neovim
 -- runs the copy in the Nix store (features/editor/nvim.nix). On a host, Home
 -- Manager links stdpath("config") to the checkout (features/editor/default.nix).
