@@ -17,7 +17,7 @@ in
       ./_hardware-configuration.nix
 
       (
-        { config, ... }:
+        { config, pkgs, ... }:
         {
           nixpkgs.hostPlatform = "x86_64-linux";
           my.username = "zi";
@@ -30,6 +30,9 @@ in
 
           networking.hostName = "remote";
           networking.networkmanager.enable = true;
+
+          # For SSH from kitty without tmux, which sets TERM=xterm-kitty.
+          environment.systemPackages = [ pkgs.kitty.terminfo ];
 
           # After the first switch, join the tailnet one time with
           # `sudo tailscale up --ssh`. Then disable the key expiry of the
