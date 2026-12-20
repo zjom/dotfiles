@@ -1,8 +1,7 @@
 # On the NixOS desktop, the spotify-player daemon plays the audio. Thus, music
 # continues when the Spotify app closes (the Linux app has no tray). The app is
 # only a remote there. On the MacBook and on WSL, spotify-player controls the
-# Spotify app through Spotify Connect. On the MacBook, Homebrew installs the
-# app (hosts/macbook.nix).
+# Spotify app through Spotify Connect.
 #
 # spotify-player signs in when it starts for the first time.
 { config, ... }:
@@ -27,6 +26,12 @@ in
 {
   flake.modules.nixos.base = player;
   flake.modules.darwin.base = player;
+
+  flake.modules.darwin.mac-desktop =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.spotify ];
+    };
 
   flake.modules.nixos.desktop =
     { pkgs, ... }:

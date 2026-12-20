@@ -1,4 +1,5 @@
-# The macOS desktop: AeroSpace, with the bindings that start kitty and tmux.
+# The macOS desktop: AeroSpace, with the bindings that start kitty and tmux, and
+# the GUI apps: Ice (menu bar), IINA (video) and Shottr (screenshots).
 { config, ... }:
 let
   inherit (config) nodes;
@@ -19,22 +20,30 @@ in
     };
   };
 
-  flake.modules.darwin.mac-desktop = {
-    imports = [ nodes.mac-desktop ];
+  flake.modules.darwin.mac-desktop =
+    { pkgs, ... }:
+    {
+      imports = [ nodes.mac-desktop ];
 
-    # The AeroSpace server starts at login. The wrapper contains the
-    # configuration, so Home Manager writes no configuration file.
-    home-manager.sharedModules = [
-      (
-        { osConfig, ... }:
-        {
-          programs.aerospace = {
-            enable = true;
-            package = osConfig.wrappers.aerospace.wrapper;
-            launchd.enable = true;
-          };
-        }
-      )
-    ];
-  };
+      environment.systemPackages = with pkgs; [
+        ice-bar
+        iina
+        shottr
+      ];
+
+      # The AeroSpace server starts at login. The wrapper contains the
+      # configuration, so Home Manager writes no configuration file.
+      home-manager.sharedModules = [
+        (
+          { osConfig, ... }:
+          {
+            programs.aerospace = {
+              enable = true;
+              package = osConfig.wrappers.aerospace.wrapper;
+              launchd.enable = true;
+            };
+          }
+        )
+      ];
+    };
 }

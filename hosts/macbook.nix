@@ -61,11 +61,7 @@ in
 
             casks = [
               "alfred"
-              "iina"
-              "jordanbaird-ice"
               "orbstack"
-              "shottr"
-              "spotify"
             ];
 
             masApps = {
