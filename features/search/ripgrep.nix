@@ -5,6 +5,7 @@
       {
         name = "ripgrep";
         entry = "rg";
+        home = w: { home.sessionVariables.RIPGREP_CONFIG_PATH = "${w.constructFiles.ripgreprc.outPath}"; };
       }
       (
         {

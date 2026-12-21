@@ -35,6 +35,8 @@ A node is a module in `nodes.<name>`. Each node is a `nix run` target, a NixOS m
 - A leaf configures one program with [nix-wrapper-modules](https://github.com/BirdeeHub/nix-wrapper-modules). The wrapper makes the program ignore its files in `~/.config`. A leaf does not refer to other nodes.
 - A composite imports nodes and adds the glue between them: aliases, key bindings and environment variables.
 
+On NixOS and under `nix run`, each program runs as its wrapper. nix-darwin does not use the wrappers, because macOS starts many programs without them: Spotlight and the Dock start kitty.app, launchd starts skhd, and GUI apps run `/usr/bin/git`. On nix-darwin, each leaf installs its unwrapped package, and Home Manager puts the configuration of the wrapper where the program looks for it, mostly in `~/.config`. The `home` function in the spec of the leaf does this: it takes the evaluated wrapper and returns a Home Manager module. The composites and the hosts still set `wrappers.<program>` options on each host, so their glue reaches nix-darwin through the leaf. If a leaf has no `home` function, nix-darwin refuses to evaluate.
+
 The rules of the layout:
 
 1. A directory that contains `.nix` files is a feature. A directory that contains no `.nix` files contains configuration data of the feature (`features/editor/nvim/`).
@@ -51,7 +53,7 @@ Values that more than one program uses, for example the colours, are `settings.*
 Use the first rule that applies:
 
 1. The program has no configuration: add the program to the `packages` option of the node whose glue calls the program. If no node calls the program, add the program to `features/base/packages.nix`. `nix run` does not see that file.
-2. The program has configuration and keeps no state: add a leaf `<program>.nix` with the `leaf` helper of `lib/graph.nix`.
+2. The program has configuration and keeps no state: add a leaf `<program>.nix` with the `leaf` helper of `lib/graph.nix`. If nix-darwin installs the leaf, give the spec a `home` function.
 3. The program is a daemon, or the program writes its own configuration: add a Home Manager module to the feature.
 4. A value is different on each machine: set the value in the file of the host.
 

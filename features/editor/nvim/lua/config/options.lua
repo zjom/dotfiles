@@ -8,9 +8,10 @@ vim.g.have_nerd_font = true
 -- The colour scheme has no 256-colour fallback.
 vim.o.termguicolors = true
 
--- The checkout that contains the editable source of this configuration. Neovim
--- runs the copy in the Nix store (features/editor/nvim.nix). On a host, Home
--- Manager links stdpath("config") to the checkout (features/editor/default.nix).
+-- The checkout that contains the editable source of this configuration. On
+-- NixOS, Neovim runs the copy in the Nix store (features/editor/nvim.nix); on
+-- darwin, it runs the checkout itself. On a host, Home Manager links
+-- stdpath("config") to the checkout (features/editor/default.nix).
 -- Under `nix run`, there is no link, and vim.g.dotfiles is nil.
 vim.g.config_checkout = vim.fn.resolve(vim.fn.stdpath("config"))
 vim.g.dotfiles = vim.fs.root(vim.g.config_checkout, "flake.nix")

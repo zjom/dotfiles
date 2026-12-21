@@ -3,27 +3,33 @@
 # from --ignore-file.
 { leaf, ... }:
 {
-  nodes.fd = leaf "fd" (
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      ignores = config.settings.searchIgnores;
-    in
-    {
-      wrappers.fd =
-        { config, ... }:
+  nodes.fd =
+    leaf
+      {
+        name = "fd";
+        home = w: { xdg.configFile."fd/ignore".source = w.constructFiles.ignore.outPath; };
+      }
+      (
         {
-          package = pkgs.fd;
-          constructFiles.ignore = {
-            relPath = "share/fd/ignore";
-            content = lib.concatLines ignores;
-          };
-          flags."--ignore-file" = config.constructFiles.ignore.path;
-        };
-    }
-  );
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
+        let
+          ignores = config.settings.searchIgnores;
+        in
+        {
+          wrappers.fd =
+            { config, ... }:
+            {
+              package = pkgs.fd;
+              constructFiles.ignore = {
+                relPath = "share/fd/ignore";
+                content = lib.concatLines ignores;
+              };
+              flags."--ignore-file" = config.constructFiles.ignore.path;
+            };
+        }
+      );
 }

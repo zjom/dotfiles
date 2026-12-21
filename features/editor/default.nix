@@ -63,7 +63,8 @@
 
   # vim.pack keeps nvim-pack-lock.json in stdpath("config"), ~/.config/nvim.
   # This link puts that directory in the checkout, where `vim.pack.update()`
-  # writes the lockfile. The wrapped Neovim loads no other files from it.
+  # writes the lockfile. The wrapped Neovim loads no other files from it. On
+  # darwin, the unwrapped Neovim loads its whole configuration from it.
   flake.modules.homeManager.base =
     { config, osConfig, ... }:
     {

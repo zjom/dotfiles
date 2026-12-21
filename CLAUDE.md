@@ -1,5 +1,6 @@
 - Run `git add` on each new file before rebuilding, because the flake does not see untracked files.
 - Put a program's configuration in `<program>.nix` in its feature directory, which defines the leaf `nodes.<program>`.
+- Give a leaf that nix-darwin installs a `home` function in its spec, which places the wrapper's configuration for Home Manager (see `lib/graph.nix`).
 - Run `nix flake check --no-build --all-systems` to evaluate every node, host and dev shell.
 - Put values shared by several programs, such as colours, in `settings.*` options in `lib/settings.nix`.
 - Get Neovim's language servers from the dev shell, not from the global profile.

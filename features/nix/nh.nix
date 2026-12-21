@@ -1,6 +1,12 @@
-{ leaf, ... }:
+{ leaf, envOf, ... }:
 {
-  nodes.nh = leaf "nh" {
-    wrappers.nh.rom = false;
-  };
+  nodes.nh =
+    leaf
+      {
+        name = "nh";
+        home = w: { home.sessionVariables = envOf w; };
+      }
+      {
+        wrappers.nh.rom = false;
+      };
 }

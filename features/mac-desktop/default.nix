@@ -55,17 +55,10 @@ in
       # `brew install --cask spaceman` is a different app.
       homebrew.casks = [ "anomaly-spaceman" ];
 
-      # The skhd server starts at login. The wrapper contains the
-      # configuration, so Home Manager writes no configuration file.
       home-manager.sharedModules = [
         (
-          { config, osConfig, ... }:
+          { config, ... }:
           {
-            services.skhd = {
-              enable = true;
-              package = osConfig.wrappers.skhd.wrapper;
-            };
-
             # launchd gives skhd a minimal PATH without the Nix profiles. skhd
             # runs each command with $SHELL, so the commands use sh, not fish.
             launchd.agents.skhd.config.EnvironmentVariables = {
@@ -74,12 +67,6 @@ in
             };
 
             home.file."Library/Application Support/Spaceman/config.toml".source = ./spaceman.toml;
-
-            # Spotlight, the Dock and `open -a kitty` start the kitty.app bundle,
-            # which is not the wrapper, so kitty gets no --config and uses its
-            # defaults. kitty reads this file only on such a GUI launch.
-            xdg.configFile."kitty/macos-launch-services-cmdline".text =
-              "--config ${osConfig.wrappers.kitty.wrapper}/kitty.conf\n";
           }
         )
       ];

@@ -38,6 +38,7 @@ in
         name = "spotify-player";
         entry = "spotify_player";
         inherit module;
+        home = w: { xdg.configFile."spotify-player".source = w.flags."--config-folder".data; };
       }
       (
         { lib, ... }:

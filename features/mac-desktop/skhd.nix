@@ -32,6 +32,14 @@ in
       {
         name = "skhd";
         inherit module;
+        # The skhd server starts at login.
+        home = w: {
+          services.skhd = {
+            enable = true;
+            inherit (w) package;
+            config = w.settings;
+          };
+        };
       }
       {
         wrappers.skhd.settings = builtins.readFile ./skhdrc;

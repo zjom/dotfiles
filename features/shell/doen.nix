@@ -1,6 +1,11 @@
 # doen reads `$DOEN_CONFIG` instead of ~/.config/doen/config.yaml. A key in
 # `<store>/.doen.yaml` still replaces the same key of `settings`.
-{ leaf, inputs, ... }:
+{
+  leaf,
+  envOf,
+  inputs,
+  ...
+}:
 let
   # The home-manager module of doen writes to ~/.config, so this module wraps
   # doen instead.
@@ -48,5 +53,10 @@ let
     };
 in
 {
-  nodes.doen = leaf { name = "doen"; inherit module; } { };
+  nodes.doen = leaf {
+    name = "doen";
+    inherit module;
+    # git is on PATH of the host.
+    home = w: { home.sessionVariables = envOf w; };
+  } { };
 }

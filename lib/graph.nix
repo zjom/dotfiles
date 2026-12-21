@@ -37,8 +37,43 @@ let
 
   wlib = inputs.wrappers.lib;
 
+  # On nix-darwin, a program does not run as its wrapper. Programs that macOS
+  # starts (Spotlight, the Dock, launchd, GUI apps that run git) bypass the
+  # flags and the environment of a wrapper, and the wrapped fish puts its own
+  # generation on PATH. Thus, nix-darwin installs the unwrapped package, and
+  # Home Manager puts the files that the wrapper generates where the program
+  # looks for them. The `home` function of the leaf does that: it takes the
+  # evaluated wrapper and returns a Home Manager module.
+  darwinInstall =
+    name: home:
+    { config, lib, ... }:
+    let
+      wrapperModule = config;
+    in
+    {
+      install.modules.darwin = lib.mkForce (
+        { config, ... }:
+        let
+          cfg = wrapperModule.install.getWrapperConfig config;
+        in
+        {
+          config = lib.mkIf cfg.enable {
+            assertions = [
+              {
+                assertion = home != null;
+                message = "The leaf `${name}` has no `home` function, so nix-darwin cannot install it. Add one to its leaf spec.";
+              }
+            ];
+            environment.systemPackages = [ cfg.package ];
+            home-manager.sharedModules = lib.optional (home != null) (home cfg);
+          };
+        }
+      );
+    };
+
   # Builds a leaf node from its name and its body. The spec is the wrapper name,
-  # or { name; entry ? name; module ? <upstream module or wlib.modules.default>; }.
+  # or { name; entry ? name; module ? <upstream module or wlib.modules.default>;
+  # home ? <wrapper config -> Home Manager module, for nix-darwin>; }.
   leaf =
     spec: body:
     let
@@ -50,13 +85,19 @@ let
       imports = [
         (wlib.getInstallModule {
           inherit name;
-          value = s.module or (wlib.wrapperModules.${name} or wlib.modules.default);
+          value = [
+            (s.module or (wlib.wrapperModules.${name} or wlib.modules.default))
+            (darwinInstall name (s.home or null))
+          ];
         })
         body
       ];
       entry = lib.mkDefault (s.entry or name);
       wrappers.${name}.enable = true;
     };
+
+  # The `env` of a wrapper as plain strings, for `home.sessionVariables`.
+  envOf = w: lib.mapAttrs (_: v: toString (if builtins.isAttrs v then v.data else v)) w.env;
 
   enabledWrappers = cfg: lib.filter (w: w.enable) (lib.attrValues cfg.wrappers);
 
@@ -142,7 +183,7 @@ in
       type = types.lazyAttrsOf types.deferredModule;
       default = { };
       apply = lib.mapAttrs keyed;
-      description = "Environment nodes. Each one is a `nix run` target and a NixOS/darwin/home-manager module.";
+      description = "Environment nodes. Each one is a `nix run` target and a NixOS/darwin/home-manager module. On darwin, Home Manager installs the configuration of each leaf.";
     };
 
     graph.base = mkOption {
@@ -163,7 +204,7 @@ in
       "aarch64-darwin"
     ];
 
-    _module.args.leaf = leaf;
+    _module.args = { inherit leaf envOf; };
 
     graph.base = { lib, ... }: {
       options.entry = mkOption {

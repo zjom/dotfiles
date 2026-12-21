@@ -8,6 +8,15 @@
       {
         name = "neovim";
         entry = "nvim";
+        # On darwin, the unwrapped Neovim reads ~/.config/nvim, which Home
+        # Manager links to the checkout (default.nix). git and cargo are on
+        # PATH already, and the C compiler of macOS builds the grammars.
+        home =
+          _:
+          { pkgs, ... }:
+          {
+            home.packages = [ pkgs.tree-sitter ];
+          };
       }
       (
         { pkgs, ... }:
