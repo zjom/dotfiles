@@ -58,6 +58,12 @@ in
             };
 
             home.file."Library/Application Support/Spaceman/config.toml".source = ./spaceman.toml;
+
+            # Spotlight, the Dock and `open -a kitty` start the kitty.app bundle,
+            # which is not the wrapper, so kitty gets no --config and uses its
+            # defaults. kitty reads this file only on such a GUI launch.
+            xdg.configFile."kitty/macos-launch-services-cmdline".text =
+              "--config ${osConfig.wrappers.kitty.wrapper}/kitty.conf\n";
           }
         )
       ];
