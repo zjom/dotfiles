@@ -122,6 +122,12 @@
         # the fish of the current system, which does not change.
         run-shell 'f=/run/current-system/sw/bin/fish; [ -x "$f" ] || f=$(command -v fish); tmux set-option -g default-shell "$f"'
 
+        # On macOS, tmux-sensible sets default-command to a wrapper that runs
+        # $SHELL, and default-command overrides default-shell. skhd starts kitty
+        # with SHELL=/bin/sh, so new panes get sh. An empty default-command makes
+        # tmux start default-shell as a login shell.
+        set -g default-command ""
+
         bind "c-o" run-shell "sesh connect \"$(sesh-pick)\""
       '';
     };
