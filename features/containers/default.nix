@@ -1,5 +1,9 @@
-# Podman on each NixOS host. Containers run rootless as the user. `docker` is an
-# alias of `podman`, so tools that call `docker` also work.
+# Podman on each host. Containers run rootless as the user. `docker` is an alias
+# of `podman`, so tools that call `docker` also work.
+#
+# On macOS, containers run in a VM. Create it one time with
+# `podman machine init --now`, and start it after a reboot with
+# `podman machine start`.
 {
   flake.modules.nixos.base =
     { pkgs, ... }:
@@ -17,5 +21,18 @@
       };
 
       environment.systemPackages = [ pkgs.podman-compose ];
+    };
+
+  flake.modules.darwin.base =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [
+        pkgs.podman
+        pkgs.podman-compose
+        (pkgs.runCommandLocal "podman-docker-compat" { } ''
+          mkdir -p $out/bin
+          ln -s ${pkgs.podman}/bin/podman $out/bin/docker
+        '')
+      ];
     };
 }

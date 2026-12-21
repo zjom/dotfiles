@@ -1,6 +1,5 @@
 # The macOS desktop: the Spaceman window manager, skhd with the bindings that
-# start kitty and the sesh picker, and the GUI apps: Firefox, Ice (menu bar),
-# IINA (video) and Shottr (screenshots).
+# start kitty and the sesh picker, and the GUI apps.
 #
 # Spaceman is not in nixpkgs, so Homebrew installs it. Spaceman starts at login
 # from its own menu ("Launch at Login"). Spaceman and skhd each need the
@@ -43,7 +42,9 @@ in
         firefox-bin-unwrapped
         ice-bar
         iina
+        linear
         shottr
+        utm
       ];
 
       # Nix updates Firefox. Firefox cannot write to the store to update itself.
@@ -52,8 +53,18 @@ in
         DisableAppUpdate = true;
       };
 
-      # `brew install --cask spaceman` is a different app.
-      homebrew.casks = [ "anomaly-spaceman" ];
+      # nixpkgs does not have these apps for macOS, or does not build their GUI.
+      homebrew = {
+        brews = [ "mas" ]; # brew bundle uses mas to install masApps
+        casks = [
+          "alfred"
+          "anomaly-spaceman" # `spaceman` is a different app
+          "figma"
+          "obs"
+          "transmission"
+        ];
+        masApps."Dropover" = 1355679052;
+      };
 
       home-manager.sharedModules = [
         (

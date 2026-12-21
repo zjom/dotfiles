@@ -19,10 +19,9 @@ in
           my.username = "zihanjin";
           my.hostName = "macbook";
 
-          # These files are installed outside Nix.
+          # This file is installed outside Nix.
           wrappers.fish.configFile.content = ''
             if status is-interactive
-                test -f ~/.orbstack/shell/init2.fish; and source ~/.orbstack/shell/init2.fish 2>/dev/null
                 test -f ~/Library/Google/google-cloud-sdk/path.fish.inc; and source ~/Library/Google/google-cloud-sdk/path.fish.inc
             end
           '';
@@ -53,19 +52,6 @@ in
               autoUpdate = true;
               upgrade = true;
               cleanup = "zap";
-            };
-
-            brews = [
-              "mas" # brew bundle uses mas to install masApps
-            ];
-
-            casks = [
-              "alfred"
-              "orbstack"
-            ];
-
-            masApps = {
-              "Dropover" = 1355679052;
             };
           };
 
