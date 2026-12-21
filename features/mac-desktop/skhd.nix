@@ -1,6 +1,6 @@
 # skhd starts programs from global keys: Spaceman bindings can only run window
 # commands. The mac-desktop composite adds the bindings that start kitty and
-# tmux.
+# the sesh picker.
 { leaf, ... }:
 let
   module =

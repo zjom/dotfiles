@@ -1,6 +1,6 @@
 # The macOS desktop: the Spaceman window manager, skhd with the bindings that
-# start kitty and tmux, and the GUI apps: Ice (menu bar), IINA (video) and
-# Shottr (screenshots).
+# start kitty and the sesh picker, and the GUI apps: Ice (menu bar), IINA
+# (video) and Shottr (screenshots).
 #
 # Spaceman is not in nixpkgs, so Homebrew installs it. Spaceman starts at login
 # from its own menu ("Launch at Login"). Spaceman and skhd each need the
@@ -10,17 +10,22 @@ let
   inherit (config) nodes;
 in
 {
-  nodes.mac-desktop = {
+  nodes.mac-desktop = { lib, ... }: {
     imports = with nodes; [
       skhd
       kitty
-      tmux
+      shell
     ];
 
-    entry = "skhd";
+    # The shell also sets an entry.
+    entry = lib.mkForce "skhd";
 
+    # skhd runs with SHELL=/bin/sh (see below), and kitty opens $SHELL in new
+    # windows. Without SHELL, kitty opens the login shell. Both bindings use one
+    # kitty instance, so both unset it.
     wrappers.skhd.settings = ''
-      alt - q : kitty -d $HOME --single-instance -- sh -c 'tmux new -A -s default; while tmux has-session 2>/dev/null; do tmux attach; done'
+      alt - return : env -u SHELL kitty -d $HOME --single-instance
+      alt - q : env -u SHELL kitty -d $HOME --single-instance -- sh -c 'session=$(sesh-pick) && sesh connect "$session"'
       alt - space : kitten quick-access-terminal -o margin_top=12 -o margin_right=12 -o margin_left=12 -o background_opacity=1
     '';
   };

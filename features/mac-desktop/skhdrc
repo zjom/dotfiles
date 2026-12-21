@@ -1,5 +1,5 @@
-# The skhd node (skhd.nix) gives this file to skhd. default.nix binds alt - q
-# and alt - space, which start kitty.
+# The skhd node (skhd.nix) gives this file to skhd. default.nix binds
+# alt - return, alt - q and alt - space, which start kitty.
 # See: https://github.com/koekeishiya/skhd
 
 alt - b : open -a safari
