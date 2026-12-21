@@ -1,6 +1,6 @@
 # The macOS desktop: the Spaceman window manager, skhd with the bindings that
-# start kitty and the sesh picker, and the GUI apps: Ice (menu bar), IINA
-# (video) and Shottr (screenshots).
+# start kitty and the sesh picker, and the GUI apps: Firefox, Ice (menu bar),
+# IINA (video) and Shottr (screenshots).
 #
 # Spaceman is not in nixpkgs, so Homebrew installs it. Spaceman starts at login
 # from its own menu ("Launch at Login"). Spaceman and skhd each need the
@@ -35,11 +35,22 @@ in
     {
       imports = [ nodes.mac-desktop ];
 
+      # macOS lets only an app with Mozilla's signature use
+      # ~/Library/Application Support/Firefox. The `firefox` package starts
+      # from an unsigned wrapper script, so it fails with "Profile Missing".
+      # `firefox-bin-unwrapped` is Mozilla's signed build, unchanged.
       environment.systemPackages = with pkgs; [
+        firefox-bin-unwrapped
         ice-bar
         iina
         shottr
       ];
+
+      # Nix updates Firefox. Firefox cannot write to the store to update itself.
+      system.defaults.CustomUserPreferences."org.mozilla.firefox" = {
+        EnterprisePoliciesEnabled = true;
+        DisableAppUpdate = true;
+      };
 
       # `brew install --cask spaceman` is a different app.
       homebrew.casks = [ "anomaly-spaceman" ];
