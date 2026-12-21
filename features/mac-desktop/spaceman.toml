@@ -9,6 +9,8 @@ version = 1
 layout = "columns"
 # The mouse follows the focus.
 mouse_follows_focus = "window"
+# Swipe left or right between the occupied workspaces with four fingers.
+trackpad_swipe_fingers = 4
 
 [settings.gaps]
 inner = 8
@@ -29,6 +31,12 @@ right = 2
 "alt+=" = "none"
 "alt+shift+-" = "resize shrink"
 "alt+shift+=" = "resize grow"
+
+# Experimental features, all off by default.
+[labs]
+scratchpad = true
+# Spaceman's own ⌘Tab switcher.
+command_tab = true
 
 # The first matching rule wins.
 [[rules]]
