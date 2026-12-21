@@ -1,0 +1,11 @@
+# The skhd node (skhd.nix) gives this file to skhd. default.nix binds alt - q
+# and alt - space, which start kitty.
+# See: https://github.com/koekeishiya/skhd
+
+alt - b : open -a safari
+shift + alt - b : open -a 'google chrome'
+alt - m : open -a messages
+
+alt - f10 : osascript -e 'set volume output muted not (output muted of (get volume settings))'
+alt - f11 : osascript -e 'set volume output volume ((output volume of (get volume settings)) - 6)'
+alt - f12 : osascript -e 'set volume output volume ((output volume of (get volume settings)) + 6)'

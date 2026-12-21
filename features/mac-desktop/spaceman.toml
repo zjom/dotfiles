@@ -1,0 +1,52 @@
+# Home Manager links this file to ~/Library/Application Support/Spaceman/config.toml
+# (default.nix). The link is read-only, so the Settings window and
+# `spaceman config set` cannot save changes: edit this file instead.
+# See: https://github.com/anomalyco/spaceman/blob/dev/docs/configuration.md
+version = 1
+
+[settings]
+# Windows side by side, as with the AeroSpace tiles layout.
+layout = "columns"
+# The mouse follows the focus.
+mouse_follows_focus = "window"
+
+[settings.gaps]
+inner = 8
+outer = 0
+left = 2
+right = 2
+
+# The defaults bind Option+1–0 (switch), Option+Shift+1–0 (move), Option+H/J/K/L
+# (focus), Option+Shift+H/J/K/L (move), Option+Tab (back and forth),
+# Option+Shift+Tab (move the workspace to the next display) and Option+/ (flip
+# the split axis).
+# See: https://github.com/anomalyco/spaceman/blob/dev/docs/controls.md
+[shortcuts.bindings]
+"alt+f" = "fullscreen"
+"alt+shift+f" = "float"
+"alt+shift+space" = "none"
+"alt+-" = "none"
+"alt+=" = "none"
+"alt+shift+-" = "resize shrink"
+"alt+shift+=" = "resize grow"
+
+# The first matching rule wins.
+[[rules]]
+bundle_id = "com.apple.systempreferences"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "float"
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "float"
+
+[[rules]]
+bundle_id = "ch.sudo.cyberduck"
+action = "float"
+
+[[rules]]
+title_contains = "float"
+action = "float"

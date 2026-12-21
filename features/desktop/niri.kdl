@@ -4,7 +4,7 @@
 // Reference:
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 //
-// The bindings are the same as in ../mac-desktop/aerospace.toml, but with Super
+// The bindings are the same as in ../mac-desktop/spaceman.toml, but with Super
 // as the modifier, not Alt. kitty uses Ctrl+Alt (see ../terminal/kitty.nix).
 
 input {
@@ -127,7 +127,8 @@ binds {
     Mod+Shift+End  { move-column-to-last; }
 
     // Move a window into the adjacent column, or out of its current column.
-    // This function is the nearest equivalent of join-with in AeroSpace.
+    // This function is the nearest equivalent of join-with in AeroSpace, the
+    // window manager the Mac used before Spaceman.
     Mod+BracketLeft  { consume-or-expel-window-left; }
     Mod+BracketRight { consume-or-expel-window-right; }
     Mod+Comma        { toggle-column-tabbed-display; }

@@ -1,5 +1,10 @@
-# The macOS desktop: AeroSpace, with the bindings that start kitty and tmux, and
-# the GUI apps: Ice (menu bar), IINA (video) and Shottr (screenshots).
+# The macOS desktop: the Spaceman window manager, skhd with the bindings that
+# start kitty and tmux, and the GUI apps: Ice (menu bar), IINA (video) and
+# Shottr (screenshots).
+#
+# Spaceman is not in nixpkgs, so Homebrew installs it. Spaceman starts at login
+# from its own menu ("Launch at Login"). Spaceman and skhd each need the
+# Accessibility permission.
 { config, ... }:
 let
   inherit (config) nodes;
@@ -7,17 +12,17 @@ in
 {
   nodes.mac-desktop = {
     imports = with nodes; [
-      aerospace
+      skhd
       kitty
       tmux
     ];
 
-    entry = "aerospace";
+    entry = "skhd";
 
-    wrappers.aerospace.settings.mode.main.binding = {
-      alt-q = "exec-and-forget kitty -d $HOME --single-instance -- sh -c 'tmux new -A -s default; while tmux has-session 2>/dev/null; do tmux attach; done'";
-      alt-space = "exec-and-forget kitten quick-access-terminal -o margin_top=12 -o margin_right=12 -o margin_left=12 -o background_opacity=1";
-    };
+    wrappers.skhd.settings = ''
+      alt - q : kitty -d $HOME --single-instance -- sh -c 'tmux new -A -s default; while tmux has-session 2>/dev/null; do tmux attach; done'
+      alt - space : kitten quick-access-terminal -o margin_top=12 -o margin_right=12 -o margin_left=12 -o background_opacity=1
+    '';
   };
 
   flake.modules.darwin.mac-desktop =
@@ -31,17 +36,28 @@ in
         shottr
       ];
 
-      # The AeroSpace server starts at login. The wrapper contains the
+      # `brew install --cask spaceman` is a different app.
+      homebrew.casks = [ "anomaly-spaceman" ];
+
+      # The skhd server starts at login. The wrapper contains the
       # configuration, so Home Manager writes no configuration file.
       home-manager.sharedModules = [
         (
-          { osConfig, ... }:
+          { config, osConfig, ... }:
           {
-            programs.aerospace = {
+            services.skhd = {
               enable = true;
-              package = osConfig.wrappers.aerospace.wrapper;
-              launchd.enable = true;
+              package = osConfig.wrappers.skhd.wrapper;
             };
+
+            # launchd gives skhd a minimal PATH without the Nix profiles. skhd
+            # runs each command with $SHELL, so the commands use sh, not fish.
+            launchd.agents.skhd.config.EnvironmentVariables = {
+              SHELL = "/bin/sh";
+              PATH = "/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+            };
+
+            home.file."Library/Application Support/Spaceman/config.toml".source = ./spaceman.toml;
           }
         )
       ];
