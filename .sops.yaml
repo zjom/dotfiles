@@ -3,9 +3,11 @@
 keys:
   - &loq age12x4ghcg06kr4nruq4q3n05xjgp4sf6clcplu4x0yp69fksejrfhs72vnj3
   - &remote age1l4f4h299tw4jzwr3zp7t4nefuf45ruwul65f9z6zf7heykwzxcvq7pfjpe
+  - &macbook age17zjywkr0tyfdyc0ked8rj9mdxxjzyvw9rats2m0cehn95g6nvfus86482t
 creation_rules:
   - path_regex: secrets/[^/]+\.yaml$
     key_groups:
       - age:
           - *loq
           - *remote
+          - *macbook
