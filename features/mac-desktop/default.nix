@@ -20,12 +20,13 @@ in
     entry = lib.mkForce "skhd";
 
     # skhd runs with SHELL=/bin/sh (see below), and kitty opens $SHELL in new
-    # windows. Without SHELL, kitty opens the login shell. Both bindings use one
-    # kitty instance, so both unset it.
+    # windows. Without SHELL, kitty opens the login shell. Thus, each binding
+    # that starts kitty unsets it. The quick-access terminal has no -d flag and
+    # opens in the directory of skhd, which is /. Thus, its binding runs cd.
     wrappers.skhd.settings = ''
       alt - return : env -u SHELL kitty -d $HOME --single-instance
       alt - q : env -u SHELL kitty -d $HOME --single-instance -- sh -c 'session=$(sesh-pick) && sesh connect "$session"'
-      alt - space : kitten quick-access-terminal -o margin_top=12 -o margin_right=12 -o margin_left=12 -o background_opacity=1
+      alt - space : cd && env -u SHELL kitten quick-access-terminal -o margin_top=12 -o margin_right=12 -o margin_left=12 -o background_opacity=1
     '';
   };
 
