@@ -24,6 +24,10 @@
           wrappers.neovim = {
             settings.config_directory = ./nvim;
 
+            # options.lua disables the Ruby provider. The Ruby host reads its gems
+            # from a store path that `nix flake check --no-build` cannot create.
+            hosts.ruby.nvim-host.enable = false;
+
             # The tools that the plugin manager and the plugins call:
             # git for vim.pack, a C compiler and the tree-sitter CLI for the
             # grammars, and cargo for the fuzzy matcher of blink.cmp. options.lua
