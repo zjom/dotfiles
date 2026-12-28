@@ -30,7 +30,6 @@
     in
     {
       imports = with config.nodes; [
-        doen
         fish
         tmux
         fzf
@@ -49,15 +48,8 @@
 
       entry = "fish";
 
-      wrappers.doen.settings = {
-        ls_header = false;
-        ls_footer = false;
-        git_autocommit = true;
-      };
-
       wrappers.fish = {
         shellAliases = {
-          do = "doen";
           tm = "tmux";
           wm = "workmux";
           ls = "eza";

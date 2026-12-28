@@ -27,20 +27,14 @@ in
 
       (
         { config, pkgs, ... }:
-        let
-          zen-draw = inputs.zen-draw.packages.${pkgs.stdenv.hostPlatform.system}.default;
-        in
         {
           nixpkgs.hostPlatform = "x86_64-linux";
           my.username = "zi";
           my.hostName = "loq";
 
           environment.systemPackages = with pkgs; [
-            anki
-            aseprite
             google-chrome
             obs-studio
-            zen-draw
           ];
 
           # Cowork runs tasks in a local KVM virtual machine.

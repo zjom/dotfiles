@@ -20,26 +20,6 @@
         "type": "github"
       }
     },
-    "doen": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794612891,
-        "narHash": "sha256-Fw0WT8w9tjr4p1LU1pPf/w/gSSCyWYHQs/Kd36RnXSs=",
-        "owner": "zjom",
-        "repo": "doen",
-        "rev": "236f2ceb48c856a98177d276cbfdc188f156c017",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zjom",
-        "repo": "doen",
-        "type": "github"
-      }
-    },
     "eep": {
       "inputs": {
         "nixpkgs": [
@@ -151,26 +131,6 @@
         "type": "github"
       }
     },
-    "leeth": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792489996,
-        "narHash": "sha256-0ZdeFDoDRflK8FNHC3o2WA6W1DJ+VxE75jvBEVsUvx4=",
-        "owner": "zjom",
-        "repo": "leeth",
-        "rev": "9271dbdf76364a49d0c2110f5b7c5b620c0396d4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zjom",
-        "repo": "leeth",
-        "type": "github"
-      }
-    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -232,19 +192,16 @@
     "root": {
       "inputs": {
         "claude-desktop": "claude-desktop",
-        "doen": "doen",
         "eep": "eep",
         "flake-parts": "flake-parts",
         "get-ignore": "get-ignore",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "leeth": "leeth",
         "nix-darwin": "nix-darwin",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
         "workmux": "workmux",
-        "wrappers": "wrappers",
-        "zen-draw": "zen-draw"
+        "wrappers": "wrappers"
       }
     },
     "workmux": {
@@ -284,26 +241,6 @@
       "original": {
         "owner": "BirdeeHub",
         "repo": "nix-wrapper-modules",
-        "type": "github"
-      }
-    },
-    "zen-draw": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792891130,
-        "narHash": "sha256-rPxZdcJPuXbXq+IxPSe5hbRLFpMQSOjHqMhBFA3k/tQ=",
-        "owner": "zjom",
-        "repo": "zen-draw",
-        "rev": "cc2d7c8ea5eacde6d020ff587c5ec036e1349ed4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zjom",
-        "repo": "zen-draw",
         "type": "github"
       }
     }

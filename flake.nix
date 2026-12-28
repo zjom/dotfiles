@@ -35,21 +35,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zen-draw = {
-      url = "github:zjom/zen-draw";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    doen = {
-      url = "github:zjom/doen";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    leeth = {
-      url = "github:zjom/leeth";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     eep = {
       url = "github:zjom/eep";
       inputs.nixpkgs.follows = "nixpkgs";
