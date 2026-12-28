@@ -55,6 +55,24 @@ in
 
           zramSwap.enable = true;
 
+          # This machine has 15 GB of memory. By default, Nix compiles with every
+          # core and with one job for each core, so one large build (Node.js, for
+          # example) can use all of it.
+          nix.settings = {
+            cores = 4;
+            max-jobs = 2;
+          };
+          # Builds run in the daemon's cgroup, so this also limits them. Above
+          # MemoryHigh they slow down. Above MemoryMax the kernel stops one of
+          # their processes, and no other program's.
+          systemd.services.nix-daemon.serviceConfig = {
+            MemoryHigh = "8G";
+            MemoryMax = "10G";
+          };
+          # When the kernel stops one process in a tmux window to free memory,
+          # systemd by default then stops all the others in that window.
+          systemd.user.settings.Manager.DefaultOOMPolicy = "continue";
+
           networking.hostName = "loq";
           networking.networkmanager.enable = true;
 
