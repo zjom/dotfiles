@@ -64,7 +64,10 @@ in
           "obs"
           "transmission"
         ];
-        masApps."Dropover" = 1355679052;
+        masApps = {
+          "Bitwarden" = 1352778147; # only the App Store version has the Safari extension
+          "Dropover" = 1355679052;
+        };
       };
 
       home-manager.sharedModules = [
