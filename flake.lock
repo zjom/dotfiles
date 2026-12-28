@@ -76,26 +76,6 @@
         "type": "github"
       }
     },
-    "get-ignore": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1790858271,
-        "narHash": "sha256-MRJXcP/5kBZnEPwT4vQHYJpt0Tsgo2RV4Xo80fy73fM=",
-        "owner": "zjom",
-        "repo": "get-ignore",
-        "rev": "61ff57c898ac3079b7526ff5d1d9812458ec5fe7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "zjom",
-        "repo": "get-ignore",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -194,7 +174,6 @@
         "claude-desktop": "claude-desktop",
         "eep": "eep",
         "flake-parts": "flake-parts",
-        "get-ignore": "get-ignore",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nix-darwin": "nix-darwin",

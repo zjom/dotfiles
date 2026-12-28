@@ -30,11 +30,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    get-ignore = {
-      url = "github:zjom/get-ignore";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     eep = {
       url = "github:zjom/eep";
       inputs.nixpkgs.follows = "nixpkgs";
