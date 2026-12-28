@@ -63,6 +63,7 @@ in
           "figma"
           "obs"
           "transmission"
+          "ungoogled-chromium" # Homebrew disabled the `chromium` cask
         ];
         masApps = {
           "Bitwarden" = 1352778147; # only the App Store version has the Safari extension
