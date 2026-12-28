@@ -38,7 +38,7 @@ in
           environment.systemPackages = with pkgs; [
             anki
             aseprite
-            chromium
+            google-chrome
             obs-studio
             zen-draw
           ];

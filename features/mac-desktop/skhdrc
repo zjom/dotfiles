@@ -3,7 +3,7 @@
 # See: https://github.com/koekeishiya/skhd
 
 alt - b : open -a safari
-shift + alt - b : open -a chromium
+shift + alt - b : open -a 'google chrome'
 alt - m : open -a messages
 
 alt - f10 : osascript -e 'set volume output muted not (output muted of (get volume settings))'
