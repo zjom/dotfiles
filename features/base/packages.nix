@@ -19,7 +19,6 @@ let
         nixd
         nixfmt
         nodejs_26
-        opencode
         oxfmt
         python3
         shfmt
