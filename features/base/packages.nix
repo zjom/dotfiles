@@ -12,7 +12,6 @@ let
         bottom
         cargo
         claude-code
-        codex
         dnsutils
         jq
         lsof

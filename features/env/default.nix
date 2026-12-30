@@ -8,6 +8,7 @@
         shell
         search
         editor
+        codex
         git-ui
         devshell
         secrets
