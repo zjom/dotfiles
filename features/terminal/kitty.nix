@@ -3,8 +3,8 @@
   # kitty resolves `include theme.conf` relative to the generated file. Thus,
   # the include points to a theme in the store, made from the colour settings.
   #
-  # On darwin, Spotlight, the Dock and the quick-access terminal also read
-  # ~/.config/kitty, and kitty takes its Dock icon from kitty.app.icns there.
+  # On darwin, Spotlight and the Dock also read ~/.config/kitty, and kitty takes
+  # its Dock icon from kitty.app.icns there.
   nodes.kitty =
     leaf
       {

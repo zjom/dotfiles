@@ -12,12 +12,14 @@ let
         bottom
         cargo
         claude-code
+        codex
         dnsutils
         jq
         lsof
         nixd
         nixfmt
         nodejs_26
+        opencode
         oxfmt
         python3
         shfmt
