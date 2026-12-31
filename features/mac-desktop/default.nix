@@ -1,5 +1,5 @@
 # The macOS desktop: the Spaceman window manager, skhd with the bindings that
-# start kitty and the sesh picker, and the GUI apps.
+# open Rex and its session picker, and the GUI apps.
 #
 # Spaceman is not in nixpkgs, so Homebrew installs it. Spaceman starts at login
 # from its own menu ("Launch at Login"). Spaceman and skhd each need the
@@ -10,17 +10,13 @@ let
 in
 {
   flake.modules.homeManager.mac-desktop = {
-    imports = with homeManager; [
-      skhd
-      kitty
-    ];
+    imports = [ homeManager.skhd ];
 
-    # skhd runs with SHELL=/bin/sh (see below), and kitty opens $SHELL in new
-    # windows. Without SHELL, kitty opens the login shell. Thus, each binding
-    # that starts kitty unsets it.
+    # `perform` acts on the last used window, so alt - return activates Rex only
+    # after the new window exists. Otherwise, macOS goes to the old window.
     services.skhd.config = ''
-      alt - return : env -u SHELL kitty -d $HOME --single-instance
-      alt - q : env -u SHELL kitty -d $HOME --single-instance -- sh -c 'session=$(sesh-pick) && sesh connect "$session"'
+      alt - return : osascript -e 'tell application "Rex"' -e 'perform "client.window.new"' -e 'activate' -e 'end tell'
+      alt - q : osascript -e 'tell application "Rex"' -e 'activate' -e 'perform "session.switch"' -e 'end tell'
     '';
   };
 

@@ -1,11 +1,7 @@
+# The terminal of the Linux desktop. Rex has no Linux app.
 {
   flake.modules.homeManager.kitty =
-    {
-      osConfig,
-      pkgs,
-      lib,
-      ...
-    }:
+    { osConfig, pkgs, ... }:
     let
       theme = pkgs.writeText "theme.conf" (
         with osConfig.settings.colors;
@@ -46,25 +42,11 @@
           inactive_tab_background  #${bg}
         ''
       );
-
-      # On Linux, niri uses Super. Thus, kitty uses Ctrl+Alt, and Ctrl+Shift as
-      # kitty_mod. The first match wins, so the longer keys come first. The
-      # dashboard moves to D, because Ctrl+Alt+L focuses the right split.
-      linuxKeys =
-        if pkgs.stdenv.hostPlatform.isLinux then
-          builtins.replaceStrings
-            [ "ctrl+super+l " "ctrl+super" "super+shift" "super" ]
-            [ "ctrl+alt+d " "ctrl+alt" "ctrl+shift" "ctrl+alt" ]
-        else
-          lib.id;
     in
     {
-      xdg.configFile."kitty/kitty.app.icns" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-        source = ./kitty.app.icns;
-      };
       programs.kitty.enable = true;
       programs.kitty.extraConfig =
         builtins.replaceStrings [ "include theme.conf" ] [ "include ${theme}" ]
-          (linuxKeys (builtins.readFile ./kitty.conf));
+          (builtins.readFile ./kitty.conf);
     };
 }

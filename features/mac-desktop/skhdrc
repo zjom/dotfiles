@@ -1,5 +1,5 @@
 # The skhd node (skhd.nix) gives this file to skhd. default.nix binds
-# alt - return and alt - q, which start kitty.
+# alt - return and alt - q, which open Rex.
 # See: https://github.com/koekeishiya/skhd
 
 alt - b : open -a safari

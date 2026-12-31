@@ -41,12 +41,8 @@
         unbind M-o
         bind -N "Rotate pane" "#" rotate-window
 
-        # kitty maps keys to the D, S and L bindings below: Ctrl-Super-l,
-        # Ctrl-Super-` and Ctrl-Super-Tab on macOS, and Ctrl-Alt-d, Ctrl-Alt-` and
-        # Ctrl-Alt-Tab on Linux (see features/terminal/kitty.conf and kitty.nix).
+        # kitty maps Ctrl-Alt-Tab to this binding (see features/terminal/kitty.conf).
         bind -N "Switch to previous session" L switch-client -l
-        bind -N "Toggle workmux sidebar" S run-shell "workmux sidebar"
-        bind -N "Open workmux dashboard" D display-popup -E -w 90% -h 90% -d "#{pane_current_path}" "workmux dashboard"
 
         # Pane navigation in copy mode. These bindings are equal to the C-hjkl
         # bindings outside copy mode.

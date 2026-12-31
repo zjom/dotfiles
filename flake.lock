@@ -196,28 +196,7 @@
         "nix-darwin": "nix-darwin",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
-        "rex": "rex",
-        "workmux": "workmux"
-      }
-    },
-    "workmux": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796159536,
-        "narHash": "sha256-1LYXwMDvn0cD60oICJjUYf4uN5AjWPoTML/FDbY9Wvo=",
-        "owner": "raine",
-        "repo": "workmux",
-        "rev": "26da71d3c6680a8cc7b0101ad8fd52117f9c7ea5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "raine",
-        "repo": "workmux",
-        "type": "github"
+        "rex": "rex"
       }
     }
   },

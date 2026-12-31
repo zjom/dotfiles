@@ -1,6 +1,6 @@
 # The shell: fish and tmux as one session, sesh to select sessions, eza to list
-# files, the prompt, and workmux for git worktrees in tmux windows.
-{ config, inputs, ... }:
+# files, and the prompt.
+{ config, ... }:
 {
   flake.modules.homeManager.shell =
     { pkgs, ... }:
@@ -38,8 +38,6 @@
       home.packages = [
         pkgs.sesh
         sesh-pick
-        # workmux opens each git worktree in a tmux window.
-        inputs.workmux.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
       programs.starship = {
@@ -54,7 +52,6 @@
       programs.fish = {
         shellAliases = {
           tm = "tmux";
-          wm = "workmux";
           tree = "eza --tree";
         };
 
@@ -94,9 +91,8 @@
         #
         set -g default-shell /run/current-system/sw/bin/fish
         # On macOS, tmux-sensible sets default-command to a wrapper that runs
-        # $SHELL, and default-command overrides default-shell. skhd starts kitty
-        # with SHELL=/bin/sh, so new panes get sh. An empty default-command makes
-        # tmux start default-shell as a login shell.
+        # $SHELL, and default-command overrides default-shell. An empty
+        # default-command makes tmux start default-shell as a login shell.
         set -g default-command ""
 
         bind "c-o" run-shell "sesh connect \"$(sesh-pick)\""

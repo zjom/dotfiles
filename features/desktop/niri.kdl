@@ -3,7 +3,7 @@
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 //
 // The bindings are the same as in ../mac-desktop/spaceman.toml, but with Super
-// as the modifier, not Alt. kitty uses Ctrl+Alt (see ../terminal/kitty.nix).
+// as the modifier, not Alt. kitty uses Ctrl+Alt (see ../terminal/kitty.conf).
 
 input {
     // Super, not Alt, because other programs use Alt for their own shortcuts.
