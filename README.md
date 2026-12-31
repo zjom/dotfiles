@@ -50,6 +50,29 @@ nh darwin switch -H macbook
 
 To evaluate all hosts and dev shells, run `nix flake check --no-build --all-systems`.
 
+## Tailscale SSH and Rex
+
+In Rex on iPhone, sign in under **Settings → Tailscale**. Add the hosts below and choose **Connect without a key** if prompted. The [tailnet policy](https://login.tailscale.com/admin/acls) must permit TCP port 22 and SSH to each account. Check who can access each machine, including any rules granting root.
+
+| Host | Rex server address |
+| --- | --- |
+| LOQ | `ssh://zi@loq` |
+| Headless server | `ssh://zi@remote` |
+| MacBook | `ssh://zihanjin@macbook` |
+
+On an existing LOQ, run `sudo tailscale set --ssh` **at the local console** before rebuilding. This interrupts SSH sessions. Test a new connection from Rex first. If access fails, run `sudo tailscale set --ssh=false` locally to return to OpenSSH before troubleshooting. Once access works, rebuild with `nh os switch -H loq` to remove the old listener. On a fresh install, join once with `sudo tailscale up --ssh --accept-routes --operator=zi`.
+
+On the MacBook, build first with `nix build --no-link '.#darwinConfigurations.macbook.system'`. If switching from the standalone app, disconnect it, [remove Tailscale.app and its system extension](https://tailscale.com/docs/features/client/uninstall) in Finder, then restart the Mac. Run these commands locally, skipping the switch if the Nix daemon is already installed:
+
+```sh
+nh darwin switch -H macbook
+/run/current-system/sw/bin/tailscale --socket=/var/run/tailscaled.socket version --daemon
+sudo /run/current-system/sw/bin/tailscale --socket=/var/run/tailscaled.socket up --ssh --hostname=macbook --accept-routes
+/run/current-system/sw/bin/tailscale --socket=/var/run/tailscaled.socket status
+```
+
+The full path selects the Nix CLI. Explicitly passing `--socket` selects the Nix daemon even if the CLI still detects the GUI extension. Check that both versions match before signing in. Follow the sign-in link and check the new device's MagicDNS name and approval status before retiring the old entry. macOS Remote Login can stay off.
+
 ## Installing NixOS on loq
 
 Partition the target disk. Mount the target disk at `/mnt`. Then run these commands in the installer:

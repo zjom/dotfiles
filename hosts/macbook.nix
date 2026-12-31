@@ -11,11 +11,32 @@ in
       darwin.mac-desktop
 
       (
-        { config, pkgs, ... }:
+        {
+          config,
+          lib,
+          pkgs,
+          ...
+        }:
         {
           nixpkgs.hostPlatform = "aarch64-darwin";
           my.username = "zihanjin";
           my.hostName = "macbook";
+
+          # Only the CLI daemon can serve Tailscale SSH on macOS.
+          services.tailscale.enable = true;
+          launchd.daemons.tailscaled.command =
+            let
+              settings = pkgs.writeText "tailscaled.json" (
+                builtins.toJSON {
+                  version = "alpha0";
+                  locked = false;
+                  hostname = config.my.hostName;
+                  acceptRoutes = true;
+                  runSSHServer = true;
+                }
+              );
+            in
+            lib.mkForce "${config.services.tailscale.package}/bin/tailscaled --config=${settings}";
 
           environment.systemPackages = with pkgs; [
             duti

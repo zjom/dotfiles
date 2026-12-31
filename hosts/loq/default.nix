@@ -69,7 +69,7 @@ in
           networking.networkmanager.enable = true;
 
           # After the first switch, join the tailnet one time with
-          # `sudo tailscale up`.
+          # `sudo tailscale up --ssh --accept-routes --operator=zi`.
           services.tailscale = {
             enable = true;
             openFirewall = true;
@@ -81,6 +81,7 @@ in
             extraSetFlags = [
               "--operator=${config.my.username}"
               "--accept-routes"
+              "--ssh"
             ];
           };
           # Tailscale sends traffic for peers outside the LAN through the WARP
@@ -116,15 +117,6 @@ in
               exit 1
             '';
           };
-
-          # SSH is available only through the tailnet. The port stays closed on
-          # all other interfaces.
-          services.openssh = {
-            enable = true;
-            openFirewall = false;
-            settings.PermitRootLogin = "no";
-          };
-          networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [ 22 ];
 
           services.xserver.xkb = {
             layout = "us";
