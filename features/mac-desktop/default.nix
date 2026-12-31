@@ -55,6 +55,7 @@ in
           "anomaly-spaceman" # `spaceman` is a different app
           "figma"
           "obs"
+          "rex-app"
           "transmission"
         ];
         masApps = {

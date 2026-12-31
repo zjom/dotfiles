@@ -3,6 +3,7 @@
   flake.modules.homeManager.env = {
     imports = with config.flake.modules.homeManager; [
       shell
+      rex
       search
       editor
       codex
