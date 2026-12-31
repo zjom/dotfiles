@@ -1,7 +1,7 @@
 # The editor: Neovim as the editor of the other programs.
 { config, ... }:
 {
-  nodes.editor =
+  flake.modules.homeManager.editor =
     { pkgs, ... }:
     let
       # Exits with 0 if a process under the pane runs Neovim or fzf. A check of
@@ -21,17 +21,9 @@
       '';
     in
     {
-      imports = with config.nodes; [
-        nvim
-        fish
-        tmux
-        git
-        fzf
-      ];
+      imports = with config.flake.modules.homeManager; [ nvim ];
 
-      entry = "nvim";
-
-      wrappers.fish = {
+      programs.fish = {
         shellAliases = {
           nv = "nvim";
           nvi = "nvim";
@@ -39,18 +31,18 @@
           vim = "nvim";
         };
 
-        env = {
-          EDITOR = "nvim";
-          VISUAL = "nvim";
-          MANPAGER = "nvim +Man!";
-        };
+      };
+      home.sessionVariables = {
+        EDITOR = "nvim";
+        VISUAL = "nvim";
+        MANPAGER = "nvim +Man!";
       };
 
-      wrappers.git.settings.core.editor = "nvim";
+      programs.git.settings.core.editor = "nvim";
 
       # Pane navigation: C-hjkl moves between tmux panes. If the pane runs Neovim
       # or fzf, tmux sends the keys to that program.
-      wrappers.tmux.configAfter = ''
+      programs.tmux.extraConfig = ''
         is_vim="${is-vim} #{pane_pid}"
 
         bind -n C-h if-shell "$is_vim" 'send-keys C-h'  'select-pane -L'
@@ -61,14 +53,4 @@
       '';
     };
 
-  # vim.pack keeps nvim-pack-lock.json in stdpath("config"), ~/.config/nvim.
-  # This link puts that directory in the checkout, where `vim.pack.update()`
-  # writes the lockfile. The wrapped Neovim loads no other files from it. On
-  # darwin, the unwrapped Neovim loads its whole configuration from it.
-  flake.modules.homeManager.base =
-    { config, osConfig, ... }:
-    {
-      xdg.configFile."nvim".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/${osConfig.settings.flakeDir}/features/editor/nvim";
-    };
 }

@@ -4,13 +4,11 @@
 
 let
   inherit (config.flake.modules) nixos;
-  inherit (config) nodes;
 in
 {
   flake.nixosConfigurations.remote = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       nixos.base
-      nodes.env
 
       # `nixos-generate-config` generates this file on the machine. See
       # README.md.

@@ -1,7 +1,4 @@
-# Host tools: programs without configuration that no node calls. `nix run`
-# does not see this list, so a program that the glue of a node calls goes in
-# the `packages` of that node. The project toolchains are in the dev shells
-# (shells/). cargo, nodejs and python3 here are for ad-hoc use.
+# General-purpose host tools. Language servers belong in dev shells.
 { inputs, ... }:
 
 let
@@ -15,13 +12,11 @@ let
         dnsutils
         jq
         lsof
-        nixd
         nixfmt
         nodejs_26
         oxfmt
         python3
         shfmt
-        tombi
         unzip
         wget
 

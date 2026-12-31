@@ -9,17 +9,12 @@ One flake configures 4 hosts:
 | `wsl`     | NixOS on WSL                 |
 | `macbook` | nix-darwin on a MacBook      |
 
-Each program gets its configuration inside its package, so a configured program is the same on each host. You can run one part of the configuration alone:
-
-```sh
-nix run github:zjom/dotfiles#fish   # one leaf
-nix run github:zjom/dotfiles        # the full command-line environment (env)
-```
+Home Manager configures the user environment on all four hosts. A single system rebuild activates both the host and its user configuration.
 
 ## Layout
 
 ```
-lib/        the node framework (graph.nix), shared settings, nixpkgs, overlays
+lib/        shared settings, nixpkgs, overlays
 features/   one directory for each feature
 hosts/      nixosConfigurations and darwinConfigurations
 hardware/   NixOS modules for hardware components
@@ -28,36 +23,20 @@ shells/     one dev shell in each file
 
 import-tree loads each `.nix` file in `lib/`, `features/`, `hosts/` and `hardware/` as a flake-parts module. import-tree skips each path that contains `/_`.
 
-## Nodes
+## Features
 
-A node is a module in `nodes.<name>`. Each node is a `nix run` target, a NixOS module and a nix-darwin module.
+Each `<program>.nix` defines a `flake.modules.homeManager.<program>` module. A feature's `default.nix` imports its programs and adds integrations such as shell aliases and key bindings. For example, `shell` imports Fish, tmux and eza, and `editor` adds Neovim bindings to Fish and tmux.
 
-- A leaf configures one program with [nix-wrapper-modules](https://github.com/BirdeeHub/nix-wrapper-modules). The wrapper makes the program ignore its files in `~/.config`. A leaf does not refer to other nodes.
-- A composite imports nodes and adds the glue between them: aliases, key bindings and environment variables.
-
-On NixOS and under `nix run`, each program runs as its wrapper. nix-darwin does not use the wrappers, because macOS starts many programs without them: Spotlight and the Dock start kitty.app, launchd starts skhd, and GUI apps run `/usr/bin/git`. On nix-darwin, each leaf installs its unwrapped package, and Home Manager puts the configuration of the wrapper where the program looks for it, mostly in `~/.config`. The `home` function in the spec of the leaf does this: it takes the evaluated wrapper and returns a Home Manager module. The composites and the hosts still set `wrappers.<program>` options on each host, so their glue reaches nix-darwin through the leaf. If a leaf has no `home` function, nix-darwin refuses to evaluate.
-
-The rules of the layout:
-
-1. A directory that contains `.nix` files is a feature. A directory that contains no `.nix` files contains configuration data of the feature (`features/editor/nvim/`).
-2. The file `<program>.nix` defines the leaf `nodes.<program>`. The file can also contain the Home Manager service that runs the program.
-3. The file `<feature>/default.nix` defines the composite `nodes.<feature>`, and the NixOS, nix-darwin and Home Manager modules of the feature. The composite of `features/git/` is `nodes.git-ui`, because `nodes.git` is the leaf.
-4. A file with another name contains only NixOS, nix-darwin or Home Manager modules.
-5. The configuration files of a leaf are in the same directory as the leaf.
-6. Glue between two programs goes in the feature that uses the glue.
-
-Values that more than one program uses, for example the colours, are `settings.*` options in `lib/settings.nix`.
+All hosts import `homeManager.base` and `homeManager.env`. The Linux laptop adds `homeManager.desktop`, and the MacBook adds `homeManager.mac-desktop`. Import each program once. Other features can extend its options directly.
 
 ## Adding a program
 
-Use the first rule that applies:
+1. Prefer Home Manager's `programs.*` and `services.*` options. Use `home.packages` for user tools without configuration.
+2. Use `xdg.configFile` for configuration files the program reads directly. Home Manager normally links these to the Nix store. Neovim uses a writable checkout link so `vim.pack` can update its lockfile.
+3. Keep system integration such as login shells, PAM and desktop session registration in NixOS or nix-darwin.
+4. Define shared values in `lib/settings.nix` and read them through `osConfig.settings` in Home Manager. Put machine-specific overrides in the host module.
 
-1. The program has no configuration: add the program to the `packages` option of the node whose glue calls the program. If no node calls the program, add the program to `features/base/packages.nix`. `nix run` does not see that file.
-2. The program has configuration and keeps no state: add a leaf `<program>.nix` with the `leaf` helper of `lib/graph.nix`. If nix-darwin installs the leaf, give the spec a `home` function.
-3. The program is a daemon, or the program writes its own configuration: add a Home Manager module to the feature.
-4. A value is different on each machine: set the value in the file of the host.
-
-A flake does not see untracked files. Use `git add` for each new file before you rebuild.
+Run `git add` on each new file before rebuilding so the flake can see it.
 
 ## Rebuilding
 
@@ -70,7 +49,7 @@ nh os switch -H wsl
 nh darwin switch -H macbook
 ```
 
-To evaluate each node, each host and each dev shell on each system, run `nix flake check --no-build --all-systems`.
+To evaluate all hosts and dev shells, run `nix flake check --no-build --all-systems`.
 
 ## Installing NixOS on loq
 
@@ -140,7 +119,7 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake '.#macbook'
 
 ## Dev shells
 
-Each file in `shells/` is a dev shell with the same name. The global profile contains no language toolchains.
+Each file in `shells/` is a dev shell with the same name. The repository's `.envrc` selects `#dotfiles`, which combines the Lua and Nix shells with Tombi.
 
 ```sh
 nix develop '~/dotfiles#rust'

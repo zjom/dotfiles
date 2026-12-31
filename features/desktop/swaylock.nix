@@ -1,12 +1,12 @@
-{ leaf, ... }:
 {
-  nodes.swaylock = leaf "swaylock" (
-    { config, lib, ... }:
+  flake.modules.homeManager.swaylock =
+    { osConfig, ... }:
     let
-      inherit (config.settings) colors;
+      inherit (osConfig.settings) colors;
     in
     {
-      wrappers.swaylock = {
+      programs.swaylock = {
+        enable = true;
         settings = with colors; {
           color = bg;
           show-failed-attempts = true;
@@ -41,6 +41,5 @@
           text-wrong-color = error;
         };
       };
-    }
-  );
+    };
 }

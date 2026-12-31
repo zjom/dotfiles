@@ -1,26 +1,9 @@
-# fish is the login shell of each host. fish reads /etc/fish/config.fish, where
-# NixOS and nix-darwin set PATH. On NixOS, the login shell is the wrapped fish.
-# On darwin, it is the plain fish, and Home Manager writes its configuration
-# (fish.nix).
-{ config, ... }:
-
+# The system registers the login shell. Home Manager configures it.
 let
-  inherit (config) nodes;
-
-  loginShell =
-    { config, ... }:
-    {
-      imports = [ nodes.fish ];
-
-      # The fish of the system is the wrapper itself. Thus,
-      # /run/current-system/sw/bin/fish is the configured fish, and the two fish
-      # packages do not conflict in systemPackages.
-      programs.fish = {
-        enable = true;
-        package = config.wrappers.fish.wrapper;
-      };
-      environment.shells = [ config.programs.fish.package ];
-    };
+  loginShell = { config, ... }: {
+    programs.fish.enable = true;
+    environment.shells = [ config.programs.fish.package ];
+  };
 in
 {
   flake.modules.nixos.base =
@@ -33,10 +16,7 @@ in
   flake.modules.darwin.base =
     { config, ... }:
     {
-      imports = [ nodes.fish ];
-
-      programs.fish.enable = true;
-      environment.shells = [ config.programs.fish.package ];
+      imports = [ loginShell ];
 
       # Makes /etc/zshrc and /etc/bashrc load the Nix profiles. These profiles
       # put the Home Manager environment on PATH for a login shell. Thus,

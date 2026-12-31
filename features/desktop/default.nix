@@ -1,15 +1,13 @@
-# The niri desktop. A host that imports nixos.desktop gets niri from a greetd
-# login, nodes.desktop and homeManager.desktop.
+# NixOS starts niri through greetd. Home Manager configures the desktop.
 { config, ... }:
 let
   inherit (config.flake.modules) homeManager;
-  inherit (config) nodes;
 in
 {
-  nodes.desktop =
+  flake.modules.homeManager.desktop =
     { lib, pkgs, ... }:
     {
-      imports = with nodes; [
+      imports = with homeManager; [
         niri
         waybar
         mako
@@ -19,11 +17,8 @@ in
         launcher
       ];
 
-      # The launcher also sets an entry.
-      entry = lib.mkForce "niri";
-
       # niri merges the binds of an included file with its own binds.
-      wrappers.niri."config.kdl".content = lib.mkAfter ''
+      xdg.configFile."niri/config.kdl".text = lib.mkAfter ''
         include "${pkgs.writeText "desktop-binds.kdl" ''
           binds {
               Mod+Q hotkey-overlay-title="Sesh picker" { spawn "walker" "-m" "menus:sesh"; }
@@ -38,7 +33,7 @@ in
         ''}"
       '';
 
-      wrappers.waybar.settings = {
+      programs.waybar.settings.mainBar = {
         network.on-click = "kitty nmtui";
         bluetooth.on-click = "walker -m bluetooth";
         mpris.on-click-right = "walker -m menus:spotify";
@@ -46,16 +41,11 @@ in
     };
 
   flake.modules.nixos.desktop =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
-      imports = [ nodes.desktop ];
-
       home-manager.sharedModules = [ homeManager.desktop ];
 
-      programs.niri = {
-        enable = true;
-        package = config.wrappers.niri.wrapper;
-      };
+      programs.niri.enable = true;
 
       services.greetd = {
         enable = true;

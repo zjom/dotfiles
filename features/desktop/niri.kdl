@@ -1,6 +1,4 @@
-// The niri configuration. The niri node (niri.nix) puts this
-// file into its package. default.nix adds the bindings that start
-// other programs.
+// Home Manager adds application bindings from default.nix.
 // Reference:
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 //

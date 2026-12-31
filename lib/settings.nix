@@ -1,8 +1,6 @@
-# The values that more than one program needs. A composite or a host can
-# override a value, and then all leaves in that evaluation use the new value.
-{ ... }:
-{
-  graph.base =
+# Shared by system modules and Home Manager through osConfig.settings.
+let
+  settings =
     { lib, ... }:
     let
       color =
@@ -66,4 +64,8 @@
         brightWhite = color "d7d7d7";
       };
     };
+in
+{
+  flake.modules.nixos.base = settings;
+  flake.modules.darwin.base = settings;
 }

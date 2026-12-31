@@ -1,14 +1,13 @@
-{ leaf, ... }:
 {
-  nodes.waybar = leaf "waybar" (
+  flake.modules.homeManager.waybar =
     {
-      config,
+      osConfig,
       lib,
       pkgs,
       ...
     }:
     let
-      inherit (config.settings) colors;
+      inherit (osConfig.settings) colors;
 
       # TradingView symbols, as EXCHANGE:SYMBOL. The bar shows the part after
       # the exchange.
@@ -47,7 +46,7 @@
           export LC_ALL=C
           refresh=300
           rotate=$(( refresh / ($# > 0 ? $# : 1) ))
-          secrets="$HOME/${config.settings.flakeDir}/secrets/secrets.yaml"
+          secrets="$HOME/${osConfig.settings.flakeDir}/secrets/secrets.yaml"
           current="''${XDG_RUNTIME_DIR:?}/waybar-tickers"
           declare -A text class
           last_fetch=0
@@ -204,8 +203,10 @@
       };
     in
     {
-      wrappers.waybar = {
-        settings = {
+      programs.waybar = {
+        enable = true;
+        systemd.enable = true;
+        settings.mainBar = {
           layer = "top";
           position = "top";
           height = 26;
@@ -299,9 +300,7 @@
           tray.spacing = 8;
         };
 
-        # This value is a path because the module builds its default style file
-        # from the wrong option.
-        "style.css".path = pkgs.writeText "waybar-style.css" (
+        style = (
           with colors;
           ''
             * {
@@ -370,18 +369,6 @@
             }
           ''
         );
-      };
-    }
-  );
-
-  # niri-session starts graphical-session.target, which starts the bar.
-  flake.modules.homeManager.desktop =
-    { osConfig, ... }:
-    {
-      programs.waybar = {
-        enable = true;
-        package = osConfig.wrappers.waybar.wrapper;
-        systemd.enable = true;
       };
     };
 }

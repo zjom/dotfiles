@@ -1,6 +1,4 @@
-# One nixpkgs for the hosts and for `nix run`, so a node builds to the same
-# store path for each installation method. import-tree skips the overlays,
-# because their names start with `_`.
+# Hosts and dev shells share the same overlays and package policy.
 { inputs, ... }:
 
 let

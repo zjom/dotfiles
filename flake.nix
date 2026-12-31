@@ -10,11 +10,6 @@
     };
     import-tree.url = "github:vic/import-tree";
 
-    wrappers = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -49,12 +44,25 @@
   # Each .nix file below these directories is a flake-parts module. import-tree skips each path that contains `/_`.
   outputs =
     inputs:
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
-      inputs.import-tree [
-        ./lib
-        ./features
-        ./hosts
-        ./hardware
-      ]
-    );
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [
+        inputs.flake-parts.flakeModules.modules
+        (inputs.import-tree [
+          ./lib
+          ./features
+          ./hosts
+          ./hardware
+        ])
+      ];
+      systems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "aarch64-darwin"
+      ];
+      perSystem = { system, ... }: {
+        checks = inputs.nixpkgs.lib.optionalAttrs (system == "aarch64-darwin") {
+          macbook = inputs.self.darwinConfigurations.macbook.system;
+        };
+      };
+    };
 }

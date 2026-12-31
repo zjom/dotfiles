@@ -5,39 +5,29 @@ let
   fzfPreview = "--preview 'bat --color=always --style=numbers {} 2>/dev/null || file --brief {}' --bind 'focus:transform-header:file --brief {}'";
 in
 {
-  nodes.search =
+  flake.modules.homeManager.search =
     { pkgs, ... }:
     {
-      imports = with config.nodes; [
-        fish
+      imports = with config.flake.modules.homeManager; [
         fzf
         fd
         ripgrep
-        nvim
       ];
 
-      packages = [
+      home.packages = [
         pkgs.bat
         pkgs.file
       ];
 
-      entry = "fish";
-
-      wrappers.fish = {
+      home.sessionVariables.PAGER = "bat";
+      programs.fish = {
         shellAliases = {
           cat = "bat";
           ff = "open_in_nvim";
           nr = "open_in_nvim_rg";
         };
 
-        env.PAGER = "bat";
-
-        configFile.content = ''
-          # ctrl-t, ctrl-r and alt-c.
-          if status is-interactive
-              fzf --fish | source
-          end
-
+        shellInit = ''
           function open_in_nvim --description "Fuzzy-find a file and open it in nvim"
               set -l result (fd --type f --hidden --follow . \
                               | fzf --query "$argv[1]" ${fzfPreview})

@@ -1,9 +1,14 @@
-# swayidle locks the screen with the swaylock node.
+# swayidle locks the screen with swaylock.
 {
   flake.modules.homeManager.desktop =
-    { lib, osConfig, ... }:
+    {
+      config,
+      lib,
+      osConfig,
+      ...
+    }:
     let
-      lock = "${lib.getExe osConfig.wrappers.swaylock.wrapper} -f";
+      lock = "${lib.getExe config.programs.swaylock.package} -f";
     in
     {
       services.swayidle = {

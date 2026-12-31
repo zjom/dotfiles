@@ -17,7 +17,10 @@ let
 
         backupFileExtension = "hm-bak";
 
-        users.${config.my.username}.imports = [ homeManager.base ];
+        users.${config.my.username}.imports = [
+          homeManager.base
+          homeManager.env
+        ];
       };
     };
 in

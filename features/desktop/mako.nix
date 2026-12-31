@@ -1,12 +1,12 @@
-{ leaf, ... }:
 {
-  nodes.mako = leaf "mako" (
-    { config, ... }:
+  flake.modules.homeManager.mako =
+    { osConfig, ... }:
     let
-      inherit (config.settings) colors;
+      inherit (osConfig.settings) colors;
     in
     {
-      wrappers.mako.settings = with colors; {
+      services.mako.enable = true;
+      services.mako.settings = with colors; {
         font = "JetBrains Mono 10";
         background-color = "#${inactiveBg}";
         text-color = "#${fg}";
@@ -49,17 +49,6 @@
         "mode=do-not-disturb" = {
           invisible = 1;
         };
-      };
-    }
-  );
-
-  # D-Bus activates mako through its own (changed) service file.
-  flake.modules.homeManager.desktop =
-    { osConfig, ... }:
-    {
-      services.mako = {
-        enable = true;
-        package = osConfig.wrappers.mako.wrapper;
       };
     };
 }

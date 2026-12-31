@@ -3,13 +3,11 @@ top@{ inputs, ... }:
 
 let
   inherit (top.config.flake.modules) darwin;
-  inherit (top.config) nodes;
 in
 {
   flake.darwinConfigurations.macbook = inputs.nix-darwin.lib.darwinSystem {
     modules = [
       darwin.base
-      nodes.env
       darwin.mac-desktop
 
       (
@@ -18,13 +16,6 @@ in
           nixpkgs.hostPlatform = "aarch64-darwin";
           my.username = "zihanjin";
           my.hostName = "macbook";
-
-          # This file is installed outside Nix.
-          wrappers.fish.configFile.content = ''
-            if status is-interactive
-                test -f ~/Library/Google/google-cloud-sdk/path.fish.inc; and source ~/Library/Google/google-cloud-sdk/path.fish.inc
-            end
-          '';
 
           environment.systemPackages = with pkgs; [
             duti
@@ -67,7 +58,16 @@ in
 
           # The Home Manager release of the first activation on this host. Do
           # not change this value after that.
-          home-manager.users.${config.my.username}.home.stateVersion = "26.05";
+          home-manager.users.${config.my.username} = {
+            home.stateVersion = "26.05";
+            # This file is installed outside Nix.
+            programs.fish.shellInit = ''
+              if status is-interactive
+                  test -f ~/Library/Google/google-cloud-sdk/path.fish.inc; and source ~/Library/Google/google-cloud-sdk/path.fish.inc
+              end
+            '';
+
+          };
         }
       )
     ];

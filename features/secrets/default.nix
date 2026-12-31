@@ -13,25 +13,19 @@
 #   with-secrets <command> [args...]
 #
 # Edit the secrets with `sops secrets/secrets.yaml`.
-{ config, ... }:
 {
-  nodes.secrets =
+  flake.modules.homeManager.secrets =
     { pkgs, ... }:
     {
-      imports = with config.nodes; [
-        fish
-      ];
 
-      packages = [
+      home.packages = [
         pkgs.sops
         pkgs.age
       ];
 
-      entry = "fish";
-
       # sops looks for the key in ~/Library/Application Support on macOS. This
       # variable gives all hosts the same path.
-      wrappers.fish.configFile.content = ''
+      programs.fish.shellInit = ''
         set -q SOPS_AGE_KEY_FILE; or set -gx SOPS_AGE_KEY_FILE ~/.config/sops/age/keys.txt
 
         function with-secrets --description "Run a command with the secrets of the checkout in its environment"

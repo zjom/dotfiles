@@ -85,8 +85,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- Nix installs the LSP servers and the related tools declaratively (see shells/
--- and features/base/packages.nix). To change the lspconfig configuration of a
+-- Dev shells provide the language servers. To change the lspconfig configuration of a
 -- server, edit `nvim/lsp/<server>.lua`. To override the lspconfig options of a
 -- server, edit `nvim/after/lsp/<server>.lua`. See `:help lsp-config-merge`.
 local servers = {

@@ -4,7 +4,6 @@
 
 let
   inherit (config.flake.modules) nixos;
-  inherit (config) nodes;
 in
 {
   flake.nixosConfigurations.loq = inputs.nixpkgs.lib.nixosSystem {
@@ -18,7 +17,6 @@ in
       nixos.libreoffice
       nixos.nvidia-prime
       nixos.mx-master-3
-      nodes.env
       inputs.claude-desktop.nixosModules.default
 
       # `nixos-generate-config` generates this file on the machine. See

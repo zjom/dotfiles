@@ -1,30 +1,11 @@
-# The launcher: walker with the elephant backend (./walker.nix). The menus in
-# ./elephant/menus start the programs of the imported nodes.
+# The launcher: walker with the elephant backend. The menus in
+# ./elephant/menus start the programs of the desktop environment.
 { config, ... }:
 {
-  nodes.launcher =
-    { pkgs, ... }:
-    {
-      imports = with config.nodes; [
-        walker
-        elephant
-        kitty
-        tmux
-        spotify-player
-      ];
-
-      packages = [
-        pkgs.sesh
-        pkgs.zoxide
-      ];
-
-      entry = "walker";
-    };
-
   # walker talks to elephant over a socket, so elephant always runs. walker
   # also runs as a service, so the window opens without a start-up delay.
-  flake.modules.homeManager.desktop =
-    { osConfig, lib, ... }:
+  flake.modules.homeManager.launcher =
+    { pkgs, lib, ... }:
     let
       unit = description: {
         Description = description;
@@ -34,11 +15,15 @@
       };
     in
     {
+      imports = with config.flake.modules.homeManager; [
+        walker
+        elephant
+      ];
       systemd.user.services.elephant = {
         Unit = unit "elephant, the walker backend";
         Install.WantedBy = [ "graphical-session.target" ];
         Service = {
-          ExecStart = lib.getExe osConfig.wrappers.elephant.wrapper;
+          ExecStart = lib.getExe pkgs.elephant;
           Restart = "on-failure";
           RestartSec = 1;
         };
@@ -57,7 +42,7 @@
         };
         Install.WantedBy = [ "graphical-session.target" ];
         Service = {
-          ExecStart = "${lib.getExe osConfig.wrappers.walker.wrapper} --gapplication-service";
+          ExecStart = "${lib.getExe pkgs.walker} --gapplication-service";
           Restart = "on-failure";
         };
       };

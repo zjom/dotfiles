@@ -2,11 +2,11 @@
 # files, the prompt, and workmux for git worktrees in tmux windows.
 { config, inputs, ... }:
 {
-  nodes.shell =
+  flake.modules.homeManager.shell =
     { pkgs, ... }:
     let
       # The full sesh picker, for the alt-S binding of fish and the c-o binding
-      # of tmux. The wrapped fzf, fd and tmux come from PATH.
+      # of tmux. fzf, fd and tmux come from PATH.
       sesh-pick = pkgs.writeShellApplication {
         name = "sesh-pick";
         # fzf expands the $name of the ctrl-r binding, not this script.
@@ -29,52 +29,36 @@
       };
     in
     {
-      imports = with config.nodes; [
+      imports = with config.flake.modules.homeManager; [
         fish
         tmux
-        fzf
-        fd
         eza
       ];
 
-      packages = [
+      home.packages = [
         pkgs.sesh
-        pkgs.starship
-        pkgs.zoxide
         sesh-pick
         # workmux opens each git worktree in a tmux window.
         inputs.workmux.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
-      entry = "fish";
-
-      wrappers.fish = {
+      programs.starship = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+      programs.zoxide = {
+        enable = true;
+        enableFishIntegration = true;
+      };
+      home.sessionVariables.FZF_TMUX = "1";
+      programs.fish = {
         shellAliases = {
           tm = "tmux";
           wm = "workmux";
-          ls = "eza";
-          ll = "eza -l";
-          la = "eza -a";
-          lla = "eza -la";
-          lt = "eza --tree";
           tree = "eza --tree";
         };
 
-        # Inside tmux, the shell bindings of fzf open in a tmux popup.
-        env.FZF_TMUX = "1";
-
-        configFile.content = ''
-          if status is-interactive
-              zoxide init fish | source
-
-              if test "$TERM" != dumb
-                  starship init fish | source
-              end
-          end
-
-          # This definition is a function, not an alias. The wrapper writes
-          # aliases in double quotes. With double quotes, the shell runs the
-          # picker when it defines the alias.
+        shellInit = ''
           function s --description "Pick any sesh session with fzf and connect to it"
               sesh connect (sesh list --icons | fzf --ansi)
           end
@@ -102,18 +86,13 @@
         '';
       };
 
-      wrappers.tmux.configAfter = ''
+      programs.tmux.extraConfig = ''
         # When the tmux server starts, tmux sets default-shell from $SHELL.
         # `nix develop` sets $SHELL to the bash of the dev shell. Thus, if the
         # server starts inside a dev shell, all later panes, windows and sessions
         # get bash. This setting pins fish.
         #
-        # Each fish wrapper puts its own store path on PATH, and the desktop
-        # session keeps the PATH of the fish of the login. After a rebuild,
-        # `command -v fish` thus finds the fish of an old generation. Thus, use
-        # the fish of the current system, which does not change.
-        run-shell 'f=/run/current-system/sw/bin/fish; [ -x "$f" ] || f=$(command -v fish); tmux set-option -g default-shell "$f"'
-
+        set -g default-shell /run/current-system/sw/bin/fish
         # On macOS, tmux-sensible sets default-command to a wrapper that runs
         # $SHELL, and default-command overrides default-shell. skhd starts kitty
         # with SHELL=/bin/sh, so new panes get sh. An empty default-command makes

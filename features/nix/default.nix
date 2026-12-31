@@ -1,29 +1,6 @@
 # Nix itself, and the `rebuild` alias that runs nh on the checkout of this flake.
-{ config, ... }:
-
-let
-  inherit (config) nodes;
-
-  rebuild =
-    platform:
-    { config, ... }:
-    {
-      imports = [
-        nodes.nh
-        nodes.fish
-      ];
-
-      wrappers.nh.flake = "${config.users.users.${config.my.username}.home}/${config.settings.flakeDir}";
-
-      # This setting names the configuration explicitly. Without this setting,
-      # nh uses the hostname of the machine. Under WSL, the hostname is "nixos",
-      # not "wsl".
-      wrappers.fish.shellAliases.rebuild = "nh ${platform} switch -H ${config.my.hostName}";
-    };
-in
 {
   flake.modules.nixos.base = {
-    imports = [ (rebuild "os") ];
 
     nix.settings = {
       experimental-features = [
@@ -45,7 +22,6 @@ in
   };
 
   flake.modules.darwin.base = {
-    imports = [ (rebuild "darwin") ];
 
     # The Lix installer installs and updates Nix itself, outside this flake. The
     # Lix installer owns /etc/nix/nix.conf and the nix-daemon launchd job. If this

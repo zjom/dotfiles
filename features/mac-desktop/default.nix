@@ -6,23 +6,19 @@
 # Accessibility permission.
 { config, ... }:
 let
-  inherit (config) nodes;
+  inherit (config.flake.modules) homeManager;
 in
 {
-  nodes.mac-desktop = { lib, ... }: {
-    imports = with nodes; [
+  flake.modules.homeManager.mac-desktop = {
+    imports = with homeManager; [
       skhd
       kitty
-      shell
     ];
-
-    # The shell also sets an entry.
-    entry = lib.mkForce "skhd";
 
     # skhd runs with SHELL=/bin/sh (see below), and kitty opens $SHELL in new
     # windows. Without SHELL, kitty opens the login shell. Thus, each binding
     # that starts kitty unsets it.
-    wrappers.skhd.settings = ''
+    services.skhd.config = ''
       alt - return : env -u SHELL kitty -d $HOME --single-instance
       alt - q : env -u SHELL kitty -d $HOME --single-instance -- sh -c 'session=$(sesh-pick) && sesh connect "$session"'
     '';
@@ -31,8 +27,6 @@ in
   flake.modules.darwin.mac-desktop =
     { pkgs, ... }:
     {
-      imports = [ nodes.mac-desktop ];
-
       # macOS lets only an app with Mozilla's signature use
       # ~/Library/Application Support/Firefox. The `firefox` package starts
       # from an unsigned wrapper script, so it fails with "Profile Missing".
@@ -70,6 +64,7 @@ in
       };
 
       home-manager.sharedModules = [
+        homeManager.mac-desktop
         (
           { config, ... }:
           {
