@@ -18,7 +18,6 @@ lib/        shared settings, nixpkgs, overlays
 features/   one directory for each feature
 hosts/      nixosConfigurations and darwinConfigurations
 hardware/   NixOS modules for hardware components
-shells/     one dev shell in each file
 ```
 
 import-tree loads each `.nix` file in `lib/`, `features/`, `hosts/` and `hardware/` as a flake-parts module. import-tree skips each path that contains `/_`.
@@ -117,13 +116,8 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake '.#macbook'
 
 `sudo` on macOS removes `nix` from `PATH`. Thus, the second command runs `darwin-rebuild` from the build result.
 
-## Dev shells
+## Development shell
 
-Each file in `shells/` is a dev shell with the same name. The repository's `.envrc` selects `#dotfiles`, which combines the Lua and Nix shells with Tombi.
+Run `nix develop` in this checkout for Nix, Lua and TOML tooling. Fish starts automatically when you enter the shell from Fish. To load the same environment automatically with direnv, run `direnv allow` once.
 
-```sh
-nix develop '~/dotfiles#rust'
-echo 'use flake ~/dotfiles#go' > .envrc && direnv allow
-```
-
-In fish, F12 opens a picker of the dev shells. Neovim gets its language servers from the dev shell.
+Each project defines its own default dev shell. Neovim finds language servers on the active shell's `PATH`.

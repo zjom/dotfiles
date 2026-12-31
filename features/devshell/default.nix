@@ -1,9 +1,4 @@
-# Dev shells: one language toolchain in each file of ../../shells. You enter a
-# dev shell with F12, or with `use flake ~/dotfiles#<name>` in an .envrc file.
-{ config, lib, ... }:
-let
-  dir = ../../shells;
-in
+{ config, ... }:
 {
   flake.modules.homeManager.devshell = {
     imports = with config.flake.modules.homeManager; [ direnv ];
@@ -38,29 +33,6 @@ in
                 command nix $argv
             end
         end
-
-        function activate_dev_shell --description "Activate a dev shell"
-            set -l flake_root $DOTFILES
-            if not test -d "$flake_root"
-                echo "activate_dev_shell: no checkout at $flake_root" >&2
-                return 1
-            end
-            set -l shell (fd --type f --extension nix . $flake_root/shells --exec echo '{/.}' \
-                          | sort \
-                          | fzf --prompt='dev shell ⚡ ' --height=40% --reverse --border)
-
-            if test -n "$shell"
-                nix develop "$flake_root#$shell"
-            else
-                echo "No dev shell selected."
-            end
-        end
-
-        if status is-interactive
-            for mode in default insert
-                bind -M $mode f12 activate_dev_shell repaint
-            end
-        end
       '';
     };
 
@@ -74,13 +46,18 @@ in
     };
   };
 
-  # Each file in ../../shells is a plain `{ pkgs }:` function, not a module.
-  perSystem =
-    { pkgs, ... }:
-    {
-      devShells = lib.mapAttrs' (
-        file: _:
-        lib.nameValuePair (lib.removeSuffix ".nix" file) (import (dir + "/${file}") { inherit pkgs; })
-      ) (builtins.readDir dir);
+  perSystem = { pkgs, ... }: {
+    devShells.default = pkgs.mkShell {
+      name = "dotfiles-dev";
+      packages = with pkgs; [
+        nixd
+        nixfmt
+        lua5_4
+        lua54Packages.luarocks
+        lua-language-server
+        stylua
+        tombi
+      ];
     };
+  };
 }
