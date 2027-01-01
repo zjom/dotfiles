@@ -54,6 +54,7 @@ in
         casks = [
           "alfred"
           "anomaly-spaceman" # `spaceman` is a different app
+          "codex" # Keep the upstream macOS signature for Computer Use.
           "figma"
           "obs"
           "rex-app"

@@ -53,7 +53,7 @@ in
           };
 
           # Homebrew installs only the software that Nix cannot install well:
-          # GUI apps and App Store purchases. On each rebuild, `cleanup = "zap"`
+          # signed binaries, GUI apps and App Store purchases. On each rebuild, `cleanup = "zap"`
           # uninstalls all software that is not in this list, including the
           # application data. Thus, a manual `brew install` is always removed,
           # and no tool is installed two times.
