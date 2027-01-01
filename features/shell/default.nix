@@ -3,8 +3,11 @@
 { config, ... }:
 {
   flake.modules.homeManager.shell =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
+      # Local transfers need delta matching to reuse interrupted files.
+      transfer = "${lib.getExe pkgs.rsync} -ah --partial-dir=.rsync-partial --no-whole-file --info=progress2 --no-inc-recursive";
+
       # The full sesh picker, for the alt-S binding of fish and the c-o binding
       # of tmux. fzf, fd and tmux come from PATH.
       sesh-pick = pkgs.writeShellApplication {
@@ -51,11 +54,32 @@
       home.sessionVariables.FZF_TMUX = "1";
       programs.fish = {
         shellAliases = {
+          cpg = transfer;
+          rmg = "rm -rv";
           tm = "tmux";
           tree = "eza --tree";
         };
 
         shellInit = ''
+          function mvg --description "Move files with progress and remove empty source directories"
+              ${transfer} --checksum --remove-source-files $argv; or return $status
+              # Extra rsync options can mean dry runs, exclusions or non-source paths.
+              test (count $argv) -ge 2; or return 0
+              string match -rq -- '^-' $argv; and return 0
+
+              set -l dest (path resolve -Z -- "$argv[-1]" | string split0)
+              for src in $argv[1..-2]
+                  test -d "$src"; or continue
+                  string match -rq -- '^[^/]*:' "$src"; and continue
+                  test -L (string replace -r '/+$' "" -- "$src" | string collect); and continue
+                  set -l dir (path resolve -Z -- "$src" | string split0)
+                  test "$dir" != /; or continue
+                  string match -rq -- '^'(string escape --style=regex "$dir")'(/|$)' "$dest"; and continue
+                  find "$dir" -depth -type d -empty -delete; or return $status
+              end
+              return 0
+          end
+
           function s --description "Pick any sesh session with fzf and connect to it"
               sesh connect (sesh list --icons | fzf --ansi)
           end
