@@ -27,6 +27,66 @@
       };
     };
 
+  flake.modules.darwin.mac-desktop =
+    { config, ... }:
+    {
+      system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+        "Workspace.darkThemeID" = "merino-dark";
+        "Workspace.lightThemeID" = "merino-light";
+        "Workspace.interfaceStyle" = "blendTheme";
+        "Workspace.animationStyle" = "snappy";
+
+        "Workspace.paneDensity" = "compact";
+        "Workspace.paneHeaderVisibility" = "onHover";
+        "Workspace.showsPaneHeaders" = false;
+        "Workspace.showsActivePaneBorder" = true;
+        "Workspace.inactivePaneContentOpacity" = 0.8031594669117647;
+        "Workspace.inactivePaneSurfaceOpacity" = 0.7981158088235293;
+        "Workspace.terminalPaddingX" = 12;
+        "Workspace.terminalPaddingY" = 12;
+
+        "Workspace.activityGrouping" = "priority";
+        "Workspace.sidebarPosition" = "left";
+        "Workspace.sidebarCollapsed" = true;
+        "Workspace.sidebarShowsActivity" = false;
+        "Workspace.toolbarBehavior" = "hidden";
+        "Workspace.tabStyle" = "vertical";
+        "Workspace.tabBarEdge" = "bottom";
+        "Workspace.tabIconTintMode" = "off";
+        "Workspace.shellIconTheme" = "themed";
+        "Workspace.lastTabCloseBehavior" = "closeSession";
+
+        "Workspace.quickTerminalStyle" = "custom";
+        "Workspace.quickTerminalPaneDensity" = "compact";
+        "Workspace.quickTerminalToolbarBehavior" = "hidden";
+        "Workspace.quickTerminalTransparencyPercent" = 100;
+
+        "Workspace.terminalFontName" = "JetBrains Mono NL";
+        "Workspace.terminalFontSmoothing" = true;
+        "Workspace.terminalBoldBrightColors" = "always";
+        "Workspace.terminalUsesDisplayP3" = true;
+        "Workspace.terminalCopyOnSelect" = true;
+        "Workspace.terminalCursorRounded" = true;
+        "Workspace.terminalSmoothCursorMovement" = false;
+        "Workspace.terminalSmoothScrolling" = false;
+
+        "rex.agents.names-sessions" = true;
+        "rex.client.label" = config.my.hostName;
+        "rex.client.remoteControl" = true;
+        "rex.server.run-mode" = "bundled";
+        "rex.server.automatic-restart-enabled" = true;
+        "rex.server.block-plugin-reload-enabled" = false;
+        "rex.server.web-client-origin-patterns" = [ ];
+        "rex.server.tailnet-enabled" = true;
+        "rex.server.tailnet-allow-tailnet-members" = false;
+        "rex.server.tailnet-hostname" = "${config.my.hostName}-rex";
+        "rex.server.tailnet-outbound" = true;
+
+        SUAutomaticallyUpdate = true;
+        SUEnableAutomaticChecks = true;
+      };
+    };
+
   flake.modules.nixos.base =
     { config, ... }:
     {
