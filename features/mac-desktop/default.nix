@@ -37,6 +37,11 @@ in
         utm
       ];
 
+      system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+        "Workspace.terminalPaddingX" = 12;
+        "Workspace.terminalPaddingY" = 12;
+      };
+
       # Nix updates Firefox. Firefox cannot write to the store to update itself.
       system.defaults.CustomUserPreferences."org.mozilla.firefox" = {
         EnterprisePoliciesEnabled = true;
