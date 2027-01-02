@@ -10,7 +10,7 @@ let
 in
 {
   flake.modules.homeManager.mac-desktop = {
-    imports = [ homeManager.skhd ];
+    imports = [ homeManager.skhd homeManager.rclone ];
 
     # `perform` acts on the last used window, so alt - return activates Rex only
     # after the new window exists. Otherwise, macOS goes to the old window.
